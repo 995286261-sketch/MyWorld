@@ -451,7 +451,7 @@ function About() {
         cursorColor="#caff55"
       />
       <div className="section-inner about-grid">
-        <div className="portrait-panel">
+        <div className="portrait-panel about-cursor-target">
           <div className="portrait">
             <img src="/hero/profile-headshot.jpg" alt={`${profile.name} 证件照`} />
             <div className="portrait-caption">

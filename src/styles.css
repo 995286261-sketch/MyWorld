@@ -1080,6 +1080,16 @@ main {
   position: relative;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.24);
   backdrop-filter: blur(24px) saturate(1.12);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.portrait-panel:hover {
+  border-color: rgba(202, 255, 85, 0.28);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.3), 0 0 44px rgba(202, 255, 85, 0.08);
+  transform: translateY(-3px);
 }
 
 .portrait-panel::after {
