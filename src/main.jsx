@@ -16,7 +16,6 @@ import {
   Workflow,
   X,
 } from 'lucide-react'
-import BorderGlow from './components/BorderGlow'
 import ElectricBorder from './components/ElectricBorder'
 import LiquidEther from './components/LiquidEther'
 import SplitText from './components/SplitText'
@@ -42,6 +41,10 @@ const strengthIcons = {
 
 const showreelSets = Array.from({ length: SHOWREEL_SET_COUNT }, (_, index) => index)
 const sectionIds = ['top', ...navItems.map(([, href]) => href.replace('#', ''))]
+
+function BorderGlow({ children, className = '' }) {
+  return <div className={className}>{children}</div>
+}
 
 function useStartAtTop() {
   useEffect(() => {
