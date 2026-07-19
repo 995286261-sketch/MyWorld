@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowUpRight,
@@ -104,44 +104,36 @@ const heroCards = [
   {
     title: 'InternshipAgent',
     eyebrow: 'AI求职Agent',
-    text: 'JD解析 / 简历匹配 / 开场白生成',
     type: 'project',
   },
   {
     title: '职途星',
     eyebrow: '人岗匹配系统',
-    text: '简历结构化 / 岗位评分 / AI画像',
     type: 'project',
   },
   {
     src: '/hero/hero-award-boom.jpg',
     title: 'Boom音跃App',
     eyebrow: '省级二等奖',
-    text: '内容社区 / 智能答疑机器人',
     type: 'certificate',
   },
   {
     src: '/hero/hero-award-service.jpg',
     title: '服务外包创新创业',
     eyebrow: '东部赛区三等奖',
-    text: 'AI职业规划 / 产品原型 / 数据分析',
     type: 'certificate',
   },
   {
     title: 'AI Skill资产',
     eyebrow: 'Prompt工程',
-    text: '流程约束 / 多模型协作 / 自动化发布',
     type: 'project',
   },
   {
     title: 'FPS Codex Game',
     eyebrow: '工程实践',
-    text: 'React / Three.js / 游戏原型',
     type: 'project',
   },
 ]
-
-const storySteps = ['引言', '明确需求', '搭建', '优化', '添加动效', '检查', '总结']
 
 function App() {
   return (
@@ -219,16 +211,6 @@ function Hero() {
 }
 
 function HeroShowreel() {
-  const [activeStep, setActiveStep] = useState(0)
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setActiveStep((current) => (current + 1) % storySteps.length)
-    }, 2400)
-
-    return () => window.clearInterval(timer)
-  }, [])
-
   return (
     <div className="hero-showreel" aria-label="作品与证书循环展示">
       <div className="showreel-track">
@@ -245,17 +227,8 @@ function HeroShowreel() {
             <div className="showreel-card-copy">
               <span>{item.eyebrow}</span>
               <strong>{item.title}</strong>
-              <small>{item.text}</small>
             </div>
           </article>
-        ))}
-      </div>
-
-      <div className="story-progress" aria-label="作品集浏览流程">
-        {storySteps.map((step, index) => (
-          <span className={index === activeStep ? 'is-active' : ''} key={step}>
-            {step}
-          </span>
         ))}
       </div>
     </div>
