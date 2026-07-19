@@ -212,16 +212,33 @@ function HeroBackground() {
     if (!video) return undefined
 
     const tryPlay = () => {
+      if (document.hidden) {
+        video.pause()
+        return
+      }
       video.muted = true
       video.play().catch(() => {})
     }
 
     tryPlay()
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          tryPlay()
+        } else {
+          video.pause()
+        }
+      },
+      { threshold: 0.12 },
+    )
+
+    observer.observe(video)
     window.addEventListener('pointerdown', tryPlay, { once: true })
     window.addEventListener('keydown', tryPlay, { once: true })
     document.addEventListener('visibilitychange', tryPlay)
 
     return () => {
+      observer.disconnect()
       window.removeEventListener('pointerdown', tryPlay)
       window.removeEventListener('keydown', tryPlay)
       document.removeEventListener('visibilitychange', tryPlay)
@@ -250,6 +267,7 @@ function HeroBackground() {
 
 function HeroShowreel() {
   const [isDragging, setIsDragging] = useState(false)
+  const [isVisible, setIsVisible] = useState(true)
   const [activeIndex, setActiveIndex] = useState(0)
   const [previewCard, setPreviewCard] = useState(null)
   const showreelRef = useRef(null)
@@ -263,14 +281,27 @@ function HeroShowreel() {
   const hasDragged = useRef(false)
 
   useEffect(() => {
-    if (isDragging || previewCard) return undefined
+    const showreel = showreelRef.current
+    if (!showreel) return undefined
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: '120px' },
+    )
+    observer.observe(showreel)
+
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!isVisible || isDragging || previewCard) return undefined
 
     const timer = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % heroCards.length)
     }, 2600)
 
     return () => window.clearInterval(timer)
-  }, [isDragging, previewCard])
+  }, [isDragging, isVisible, previewCard])
 
   const setDragOffset = (value) => {
     targetOffsetRef.current = value

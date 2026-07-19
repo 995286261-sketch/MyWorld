@@ -19,6 +19,7 @@ function TargetCursor({
   const cornersRef = useRef([])
   const spinRef = useRef(null)
   const activeTargetRef = useRef(null)
+  const isActiveRef = useRef(!activeAreaSelector)
 
   useEffect(() => {
     const cursor = cursorRef.current
@@ -30,6 +31,7 @@ function TargetCursor({
 
     const isInsideActiveArea = (event) => {
       if (!activeAreaSelector) return true
+      if (!isActiveRef.current) return false
       const area = document.querySelector(activeAreaSelector)
       if (!area) return true
       const rect = area.getBoundingClientRect()
@@ -69,6 +71,31 @@ function TargetCursor({
       ease: 'none',
       repeat: -1,
     })
+
+    const setCursorActive = (active) => {
+      isActiveRef.current = active
+      if (active) {
+        spinRef.current?.resume()
+        return
+      }
+
+      activeTargetRef.current = null
+      spinRef.current?.pause()
+      gsap.to(cursor, { autoAlpha: 0, duration: 0.16, ease: 'power2.out' })
+    }
+
+    let activeAreaObserver = null
+    if (activeAreaSelector) {
+      const area = document.querySelector(activeAreaSelector)
+      if (area) {
+        activeAreaObserver = new IntersectionObserver(
+          ([entry]) => setCursorActive(entry.isIntersecting),
+          { rootMargin: '120px' },
+        )
+        activeAreaObserver.observe(area)
+        setCursorActive(area.getBoundingClientRect().bottom > -120 && area.getBoundingClientRect().top < window.innerHeight + 120)
+      }
+    }
 
     const moveCursor = (event) => {
       if (!isInsideActiveArea(event)) {
@@ -187,6 +214,7 @@ function TargetCursor({
       window.removeEventListener('pointerup', mouseUp)
       document.removeEventListener('pointerover', enterTarget)
       document.removeEventListener('pointerout', leaveTarget)
+      activeAreaObserver?.disconnect()
       spinRef.current?.kill()
       gsap.killTweensOf([cursor, dotRef.current, ...cornersRef.current])
     }

@@ -85,7 +85,7 @@ function LiquidEther({
     scene.add(mesh)
 
     let frameId = 0
-    let isVisible = true
+    let isVisible = false
     const clock = new THREE.Clock()
 
     const resize = () => {
@@ -116,14 +116,16 @@ function LiquidEther({
       isVisible = entry.isIntersecting
       if (isVisible && !frameId) {
         frameId = window.requestAnimationFrame(render)
+      } else if (!isVisible && frameId) {
+        window.cancelAnimationFrame(frameId)
+        frameId = 0
       }
-    })
+    }, { rootMargin: '120px' })
 
     resize()
     observer.observe(container)
     window.addEventListener('resize', resize)
     window.addEventListener('pointermove', movePointer)
-    frameId = window.requestAnimationFrame(render)
 
     return () => {
       isVisible = false
