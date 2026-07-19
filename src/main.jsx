@@ -443,7 +443,13 @@ function About() {
   return (
     <section className="section about" id="about">
       <LiquidEther className="about-ether" colors={['#caff55', '#1fa2b6', '#f5ffe6']} autoSpeed={0.28} pointerEase={0.055} />
-      <TargetCursor targetSelector=".about-cursor-target" spinDuration={2.4} hoverDuration={0.22} cursorColor="#caff55" />
+      <TargetCursor
+        targetSelector=".about-cursor-target"
+        activeAreaSelector="#about"
+        spinDuration={2.4}
+        hoverDuration={0.22}
+        cursorColor="#caff55"
+      />
       <div className="section-inner about-grid">
         <div className="portrait-panel">
           <div className="portrait">

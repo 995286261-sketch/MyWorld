@@ -7,6 +7,7 @@
   pointer-events: none;
   z-index: 80;
   mix-blend-mode: screen;
+  will-change: transform, opacity;
 }
 
 .target-cursor-dot {
@@ -32,21 +33,25 @@
 }
 
 .corner-tl {
+  transform: translate(-100%, -100%);
   border-right: none;
   border-bottom: none;
 }
 
 .corner-tr {
+  transform: translate(0, -100%);
   border-left: none;
   border-bottom: none;
 }
 
 .corner-br {
+  transform: translate(0, 0);
   border-left: none;
   border-top: none;
 }
 
 .corner-bl {
+  transform: translate(-100%, 0);
   border-right: none;
   border-top: none;
 }
