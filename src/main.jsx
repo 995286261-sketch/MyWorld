@@ -591,7 +591,15 @@ function Strengths() {
             const Icon = strengthIcons[icon] || Sparkles
 
             return (
-              <ElectricBorder className="strength-electric" color="#caff55" speed={3.4} intensity={0.42} key={title}>
+              <ElectricBorder
+                className="strength-electric"
+                color="#7df9ff"
+                accentColor="#caff55"
+                speed={0.95}
+                chaos={12}
+                borderRadius={8}
+                key={title}
+              >
                 <article className="strength-card">
                   <div className="strength-icon">
                     <Icon size={24} />
