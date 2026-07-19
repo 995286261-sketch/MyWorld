@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowUpRight,
@@ -185,23 +185,12 @@ function Hero() {
 
       <div className="cinematic-hero-inner">
         <div className="hero-title-block">
-          <p className="eyebrow">Portfolio 2026</p>
           <h1>
-            LI JINGHANG
+            <span className="name-line">LI JINGHANG</span>
             <span>PORTFOLIO</span>
           </h1>
-          <p className="hero-script">AI Agent / Product / Workflow</p>
           <p className="hero-subtitle">{profile.subtitle}</p>
           <p className="hero-note">{profile.intro}</p>
-          <div className="hero-actions">
-            <a className="primary-action" href="#projects">
-              查看作品
-              <ArrowUpRight size={20} />
-            </a>
-            <a className="secondary-action" href={profile.github} target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-          </div>
         </div>
 
         <HeroShowreel />
@@ -211,24 +200,56 @@ function Hero() {
 }
 
 function HeroShowreel() {
+  const [isDragging, setIsDragging] = useState(false)
+  const [dragOffset, setDragOffset] = useState(0)
+  const dragStart = useRef({ x: 0 })
+
+  const startDrag = (event) => {
+    setIsDragging(true)
+    dragStart.current = { x: event.clientX }
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  const moveDrag = (event) => {
+    if (!isDragging) return
+    setDragOffset(event.clientX - dragStart.current.x)
+  }
+
+  const endDrag = (event) => {
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+    setIsDragging(false)
+    setDragOffset(0)
+  }
+
   return (
-    <div className="hero-showreel" aria-label="作品与证书循环展示">
+    <div
+      className={`hero-showreel ${isDragging ? 'is-dragging' : ''}`}
+      style={{ '--drag-offset': `${dragOffset}px` }}
+      onPointerDown={startDrag}
+      onPointerMove={moveDrag}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      aria-label="作品与证书循环展示"
+    >
       <div className="showreel-track">
-        {[...heroCards, ...heroCards].map((item, index) => (
-          <article className={`showreel-card is-${item.type}`} key={`${item.title}-${index}`}>
-            {item.src ? (
-              <img src={item.src} alt={item.title} />
-            ) : (
-              <div className="project-card-visual">
-                <span>{item.eyebrow}</span>
-                <strong>{item.title}</strong>
-              </div>
-            )}
-            <div className="showreel-card-copy">
-              <span>{item.eyebrow}</span>
-              <strong>{item.title}</strong>
-            </div>
-          </article>
+        {[0, 1].map((setIndex) => (
+          <div className="showreel-set" aria-hidden={setIndex === 1} key={setIndex}>
+            {heroCards.map((item) => (
+              <article className={`showreel-card is-${item.type}`} key={`${item.title}-${setIndex}`}>
+                {item.src ? (
+                  <img src={item.src} alt={item.title} draggable="false" />
+                ) : (
+                  <div className="project-card-visual" aria-hidden="true" />
+                )}
+                <div className="showreel-card-copy">
+                  <span>{item.eyebrow}</span>
+                  <strong>{item.title}</strong>
+                </div>
+              </article>
+            ))}
+          </div>
         ))}
       </div>
     </div>

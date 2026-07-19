@@ -204,15 +204,15 @@ main {
 }
 
 .hero-title-block {
-  width: min(760px, 72vw);
+  width: min(900px, 78vw);
   margin-left: clamp(24px, 12vw, 260px);
-  transform: translateY(-18px);
+  transform: translateY(-2px);
 }
 
 .hero-title-block h1 {
   margin: 0;
-  max-width: 900px;
-  font-size: clamp(54px, 7vw, 116px);
+  max-width: 980px;
+  font-size: clamp(62px, 7.8vw, 132px);
   line-height: 0.86;
   letter-spacing: 0;
   font-weight: 930;
@@ -225,15 +225,13 @@ main {
   color: rgba(255, 255, 255, 0.9);
 }
 
-.hero-script {
-  margin: -2px 0 0;
+.hero-title-block h1 .name-line {
   color: #caff55;
-  font-size: clamp(18px, 2vw, 28px);
-  font-weight: 760;
+  text-shadow: 0 0 28px rgba(202, 255, 85, 0.12), 0 28px 80px rgba(0, 0, 0, 0.42);
 }
 
 .hero-subtitle {
-  margin: 20px 0 0;
+  margin: 28px 0 0;
   max-width: 620px;
   color: rgba(255, 255, 255, 0.82);
   font-size: 19px;
@@ -242,29 +240,44 @@ main {
 
 .hero-showreel {
   width: 100%;
-  margin-top: clamp(26px, 5vh, 54px);
+  margin-top: clamp(52px, 8vh, 86px);
   position: relative;
   overflow: hidden;
   padding: 4px 0 12px;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.hero-showreel.is-dragging {
+  cursor: grabbing;
 }
 
 .showreel-track {
   display: flex;
-  gap: 18px;
+  gap: 0;
   width: max-content;
-  animation: showreelMove 34s linear infinite;
+  transform: translateX(var(--drag-offset, 0px));
+  animation: showreelMove 30s linear infinite;
 }
 
-.hero-showreel:hover .showreel-track {
+.hero-showreel:hover .showreel-track,
+.hero-showreel.is-dragging .showreel-track {
   animation-play-state: paused;
 }
 
+.showreel-set {
+  display: flex;
+  gap: 22px;
+  padding-right: 22px;
+}
+
 .showreel-card {
-  width: 178px;
-  height: 164px;
+  width: 164px;
+  height: 228px;
   flex: 0 0 auto;
-  border-radius: 8px;
+  border-radius: 24px;
   position: relative;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.09);
@@ -288,31 +301,16 @@ main {
   height: 100%;
   display: block;
   object-fit: contain;
-  padding: 14px;
+  padding: 13px;
   background: rgba(255, 255, 255, 0.92);
 }
 
 .project-card-visual {
   height: 100%;
-  padding: 16px;
-  display: grid;
-  align-content: space-between;
+  padding: 18px;
   background:
-    linear-gradient(135deg, rgba(202, 255, 85, 0.22), transparent),
+    radial-gradient(circle at 70% 18%, rgba(202, 255, 85, 0.18), transparent 30%),
     linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
-}
-
-.project-card-visual span {
-  color: #caff55;
-  font-size: 12px;
-  font-weight: 760;
-}
-
-.project-card-visual strong {
-  align-self: end;
-  color: #ffffff;
-  font-size: 22px;
-  line-height: 1.05;
 }
 
 .showreel-card-copy {
@@ -333,7 +331,7 @@ main {
 }
 
 .showreel-card-copy strong {
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.1;
   text-wrap: balance;
 }
@@ -347,7 +345,7 @@ main {
 }
 
 .hero-actions {
-  display: flex;
+  display: none;
   gap: 16px;
   margin-top: 42px;
 }
@@ -373,10 +371,10 @@ main {
 
 @keyframes showreelMove {
   from {
-    transform: translateX(0);
+    transform: translateX(var(--drag-offset, 0px));
   }
   to {
-    transform: translateX(calc(-50% - 54px));
+    transform: translateX(calc(-50% + var(--drag-offset, 0px)));
   }
 }
 
@@ -743,7 +741,7 @@ main {
   }
 
   .hero-title-block h1 {
-    font-size: 48px;
+    font-size: 46px;
     line-height: 0.9;
   }
 
@@ -758,8 +756,9 @@ main {
   }
 
   .showreel-card {
-    width: 148px;
-    height: 142px;
+    width: 138px;
+    height: 194px;
+    border-radius: 20px;
   }
 
   .hero-note {
@@ -767,7 +766,6 @@ main {
     font-size: 16px;
   }
 
-  .hero-actions,
   .contact-actions {
     flex-direction: column;
     align-items: stretch;
