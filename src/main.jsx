@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowUpRight,
@@ -52,13 +52,7 @@ function App() {
 function Hero() {
   return (
     <section className="hero portfolio-hero" id="top">
-      <div className="hero-backdrop" aria-hidden="true">
-        <video className="backdrop-video" autoPlay muted loop playsInline poster="/hero/hero-work.jpg">
-          <source src="/hero/hero-bean.mp4" type="video/mp4" />
-        </video>
-        <div className="backdrop-image" />
-        <div className="backdrop-noise" />
-      </div>
+      <HeroBackground />
 
         <nav className="nav hero-nav">
           <a className="profile-chip" href="#about">
@@ -120,6 +114,55 @@ function Hero() {
         <HeroShowreel />
       </div>
     </section>
+  )
+}
+
+function HeroBackground() {
+  const videoRef = useRef(null)
+  const [isVideoReady, setIsVideoReady] = useState(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return undefined
+
+    const tryPlay = () => {
+      video.muted = true
+      video.play().catch(() => {
+        setIsVideoReady(false)
+      })
+    }
+
+    tryPlay()
+    window.addEventListener('pointerdown', tryPlay, { once: true })
+    window.addEventListener('keydown', tryPlay, { once: true })
+    document.addEventListener('visibilitychange', tryPlay)
+
+    return () => {
+      window.removeEventListener('pointerdown', tryPlay)
+      window.removeEventListener('keydown', tryPlay)
+      document.removeEventListener('visibilitychange', tryPlay)
+    }
+  }, [])
+
+  return (
+    <div className={`hero-backdrop ${isVideoReady ? 'is-video-ready' : ''}`} aria-hidden="true">
+      <div className="backdrop-image" />
+      <video
+        ref={videoRef}
+        className="backdrop-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster="/hero/hero-work.jpg"
+        onCanPlay={() => setIsVideoReady(true)}
+        onPlaying={() => setIsVideoReady(true)}
+      >
+        <source src="/hero/hero-bean.mp4?v=3df4747" type="video/mp4" />
+      </video>
+      <div className="backdrop-noise" />
+    </div>
   )
 }
 
