@@ -493,13 +493,34 @@ main {
   width: 100%;
   margin-top: auto;
   position: relative;
-  overflow: hidden;
-  padding: 34px 0 0;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding: 46px 0 0;
   transform: translateY(clamp(-36px, -3vh, -20px));
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   cursor: grab;
   user-select: none;
   touch-action: pan-y;
+}
+
+.hero-showreel::before,
+.hero-showreel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: min(120px, 9vw);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-showreel::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(4, 7, 10, 0.92), transparent);
+}
+
+.hero-showreel::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(4, 7, 10, 0.92), transparent);
 }
 
 .hero-showreel.is-dragging {
@@ -516,7 +537,7 @@ main {
   gap: 0;
   width: max-content;
   transform: translate3d(var(--drag-offset, 0px), 0, 0);
-  contain: layout paint style;
+  contain: layout style;
   will-change: transform;
 }
 
