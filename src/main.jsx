@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react'
 import BorderGlow from './components/BorderGlow'
+import LiquidEther from './components/LiquidEther'
 import SplitText from './components/SplitText'
 import {
   SHOWREEL_SET_COUNT,
@@ -353,6 +354,7 @@ function ProjectCardVisual({ type }) {
 function About() {
   return (
     <section className="section about" id="about">
+      <LiquidEther className="about-ether" colors={['#caff55', '#1fa2b6', '#f5ffe6']} autoSpeed={0.28} pointerEase={0.055} />
       <div className="section-inner about-grid">
         <div className="portrait-panel">
           <div className="portrait">

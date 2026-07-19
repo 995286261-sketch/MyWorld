@@ -1,0 +1,12 @@
+.liquid-ether {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.liquid-ether canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
