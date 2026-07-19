@@ -106,11 +106,13 @@ const heroCards = [
     title: 'InternshipAgent',
     eyebrow: 'AI求职Agent',
     type: 'project',
+    visual: 'agent',
   },
   {
     title: '职途星',
     eyebrow: '人岗匹配系统',
     type: 'project',
+    visual: 'career',
   },
   {
     src: '/hero/hero-award-boom.jpg',
@@ -128,11 +130,13 @@ const heroCards = [
     title: 'AI Skill资产',
     eyebrow: 'Prompt工程',
     type: 'project',
+    visual: 'skill',
   },
   {
     title: 'FPS Codex Game',
     eyebrow: '工程实践',
     type: 'project',
+    visual: 'game',
   },
 ]
 
@@ -261,7 +265,7 @@ function HeroShowreel() {
                 {item.src ? (
                   <img src={item.src} alt={item.title} draggable="false" />
                 ) : (
-                  <div className="project-card-visual" aria-hidden="true" />
+                  <ProjectCardVisual type={item.visual} />
                 )}
                 <div className="showreel-card-copy">
                   <span>{item.eyebrow}</span>
@@ -272,6 +276,64 @@ function HeroShowreel() {
           </div>
         ))}
       </div>
+    </div>
+  )
+}
+
+function ProjectCardVisual({ type }) {
+  const visuals = {
+    agent: (
+      <>
+        <div className="visual-window">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="visual-flow">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+      </>
+    ),
+    career: (
+      <>
+        <div className="visual-profile" />
+        <div className="visual-match">
+          <span />
+          <strong />
+          <span />
+        </div>
+      </>
+    ),
+    skill: (
+      <>
+        <div className="visual-code">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="visual-orbit">
+          <i />
+          <i />
+        </div>
+      </>
+    ),
+    game: (
+      <>
+        <div className="visual-crosshair" />
+        <div className="visual-hud">
+          <span />
+          <span />
+        </div>
+      </>
+    ),
+  }
+
+  return (
+    <div className={`project-card-visual visual-${type}`} aria-hidden="true">
+      {visuals[type]}
     </div>
   )
 }
