@@ -16,6 +16,19 @@ export const stats = [
   ['2w+', '游戏饰品交易额'],
 ]
 
+export const aboutProfile = {
+  kicker: '个人经历',
+  headline: '软件工程背景，面向 AI 产品与 Agent 落地的实习候选人。',
+  summary:
+    '我希望加入能真正接触业务问题的团队，把 AI 工具、Agent 工作流和产品运营场景结合起来，做出可演示、可复盘、能继续迭代的原型。',
+  highlights: [
+    '能把模糊需求拆成流程、页面、规则和验证指标',
+    '做过求职投递、人岗匹配、内容社区、Prompt 工作流等项目',
+    '熟悉 Cursor、Codex、Claude、Coze、DeepSeek 等 AI 工具链',
+  ],
+  tags: ['AI产品实习', 'Agent工作流', '产品运营', '应用落地', '可尽快到岗'],
+}
+
 export const projects = [
   {
     name: 'InternshipAgent',

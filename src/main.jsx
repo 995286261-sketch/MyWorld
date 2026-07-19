@@ -20,6 +20,7 @@ import BorderGlow from './components/BorderGlow'
 import SplitText from './components/SplitText'
 import {
   SHOWREEL_SET_COUNT,
+  aboutProfile,
   heroCards,
   navItems,
   profile,
@@ -355,7 +356,11 @@ function About() {
       <div className="section-inner about-grid">
         <div className="portrait-panel">
           <div className="portrait">
-            <span>李竞航</span>
+            <img src="/hero/profile-headshot.jpg" alt={`${profile.name} 证件照`} />
+            <div className="portrait-caption">
+              <span>{profile.name}</span>
+              <small>Software Engineering · 2027</small>
+            </div>
           </div>
           <div className="contact-list">
             <span>
@@ -371,13 +376,19 @@ function About() {
         </div>
 
         <div className="about-content">
-          <p className="section-kicker">个人经历</p>
-          <h2>从软件工程项目出发，把 AI 工具用到真实流程里。</h2>
-          <p>
-            我是浙江万里学院软件工程 2027 届本科，base 上海。主投 AI 产品、AI 产品运营、
-            AI 运营 Agent、AI 应用落地和产品实习方向。我的项目不是只停留在概念层面，而是围绕求职投递、
-            职业规划、内容社区和项目流程自动化这些真实问题，做出能演示、能解释、能继续迭代的原型。
-          </p>
+          <p className="section-kicker">{aboutProfile.kicker}</p>
+          <h2>{aboutProfile.headline}</h2>
+          <p>{aboutProfile.summary}</p>
+          <ul className="about-highlights">
+            {aboutProfile.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <div className="about-tags" aria-label="求职关键词">
+            {aboutProfile.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
           <div className="stat-grid">
             {stats.map(([value, label]) => (
               <div className="stat" key={label}>

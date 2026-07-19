@@ -1020,23 +1020,24 @@ main {
 
 .about-grid {
   display: grid;
-  grid-template-columns: 0.78fr 1.22fr;
-  gap: 72px;
+  grid-template-columns: minmax(320px, 0.66fr) 1.34fr;
+  gap: clamp(46px, 5vw, 88px);
   align-items: center;
 }
 
 .portrait-panel {
-  min-height: 620px;
+  min-height: 560px;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035)),
     rgba(16, 22, 30, 0.74);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 8px;
-  padding: 34px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 22px;
   overflow: hidden;
   position: relative;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.24);
@@ -1046,28 +1047,63 @@ main {
 .portrait-panel::after {
   content: "";
   position: absolute;
-  inset: auto -20% -18% 10%;
-  height: 280px;
-  background: linear-gradient(135deg, rgba(202, 255, 85, 0.48), rgba(64, 141, 192, 0.42));
-  transform: skewY(-10deg);
+  inset: auto -22% -20% 18%;
+  height: 230px;
+  background: linear-gradient(135deg, rgba(202, 255, 85, 0.42), rgba(64, 141, 192, 0.34));
+  transform: skewY(-8deg);
 }
 
 .portrait {
   position: relative;
   z-index: 1;
-  min-height: 430px;
-  display: grid;
-  place-items: center;
+  min-height: 390px;
   border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
   background:
-    radial-gradient(circle at 50% 42%, rgba(202, 255, 85, 0.14), transparent 28%),
+    radial-gradient(circle at 52% 26%, rgba(202, 255, 85, 0.12), transparent 26%),
     linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent),
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 16px);
+  overflow: hidden;
 }
 
-.portrait span {
-  font-size: 56px;
-  font-weight: 820;
+.portrait img {
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+  display: block;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: saturate(0.96) contrast(1.04);
+}
+
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 8, 12, 0.02) 42%, rgba(5, 8, 12, 0.76) 100%),
+    linear-gradient(90deg, rgba(202, 255, 85, 0.1), transparent 38%);
+}
+
+.portrait-caption {
+  position: absolute;
+  inset: auto 20px 20px;
+  z-index: 1;
+  display: grid;
+  gap: 5px;
+}
+
+.portrait-caption span {
+  font-size: 34px;
+  font-weight: 840;
+  line-height: 1;
+}
+
+.portrait-caption small {
+  color: #caff55;
+  font-size: 13px;
+  font-weight: 720;
+  letter-spacing: 0;
 }
 
 .contact-list {
@@ -1082,6 +1118,51 @@ main {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.about-highlights {
+  display: grid;
+  gap: 12px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-highlights li {
+  position: relative;
+  padding-left: 24px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 17px;
+  line-height: 1.68;
+}
+
+.about-highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #caff55;
+  box-shadow: 0 0 20px rgba(202, 255, 85, 0.4);
+}
+
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.about-tags span {
+  padding: 9px 13px;
+  border: 1px solid rgba(202, 255, 85, 0.26);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(202, 255, 85, 0.08);
+  font-size: 13px;
+  font-weight: 720;
 }
 
 .about-content h2,
@@ -1550,11 +1631,19 @@ main {
   }
 
   .portrait {
-    min-height: 280px;
+    min-height: 360px;
   }
 
-  .portrait span {
-    font-size: 42px;
+  .portrait img {
+    min-height: 360px;
+  }
+
+  .portrait-caption span {
+    font-size: 30px;
+  }
+
+  .about-highlights li {
+    font-size: 16px;
   }
 
   .stat-grid {
