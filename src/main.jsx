@@ -100,43 +100,48 @@ const navItems = [
   ['联系', '#contact'],
 ]
 
-const heroPhotos = [
+const heroCards = [
   {
-    src: '/hero/hero-work.jpg',
-    label: 'AI 工具实战',
-    fit: 'cover',
+    title: 'InternshipAgent',
+    eyebrow: 'AI求职Agent',
+    text: 'JD解析 / 简历匹配 / 开场白生成',
+    type: 'project',
   },
   {
-    src: '/hero/hero-award-service.jpg',
-    label: '东部赛区获奖',
-    fit: 'contain',
+    title: '职途星',
+    eyebrow: '人岗匹配系统',
+    text: '简历结构化 / 岗位评分 / AI画像',
+    type: 'project',
   },
   {
     src: '/hero/hero-award-boom.jpg',
-    label: '省级竞赛获奖',
-    fit: 'contain',
+    title: 'Boom音跃App',
+    eyebrow: '省级二等奖',
+    text: '内容社区 / 智能答疑机器人',
+    type: 'certificate',
   },
   {
-    src: '/hero/hero-climb-1.jpg',
-    label: '攀岩训练',
-    fit: 'cover',
+    src: '/hero/hero-award-service.jpg',
+    title: '服务外包创新创业',
+    eyebrow: '东部赛区三等奖',
+    text: 'AI职业规划 / 产品原型 / 数据分析',
+    type: 'certificate',
   },
   {
-    src: '/hero/hero-climb-2.jpg',
-    label: '持续挑战',
-    fit: 'cover',
+    title: 'AI Skill资产',
+    eyebrow: 'Prompt工程',
+    text: '流程约束 / 多模型协作 / 自动化发布',
+    type: 'project',
   },
   {
-    src: '/hero/hero-portrait.jpg',
-    label: '个人状态',
-    fit: 'cover',
-  },
-  {
-    src: '/hero/hero-driving.jpg',
-    label: '生活记录',
-    fit: 'cover',
+    title: 'FPS Codex Game',
+    eyebrow: '工程实践',
+    text: 'React / Three.js / 游戏原型',
+    type: 'project',
   },
 ]
+
+const storySteps = ['引言', '明确需求', '搭建', '优化', '添加动效', '检查', '总结']
 
 function App() {
   return (
@@ -153,6 +158,11 @@ function App() {
 function Hero() {
   return (
     <section className="hero portfolio-hero" id="top">
+      <div className="hero-backdrop" aria-hidden="true">
+        <div className="backdrop-image" />
+        <div className="backdrop-noise" />
+      </div>
+
       <nav className="nav hero-nav">
         <a className="profile-chip" href="#about">
           <span className="avatar-mark">竞</span>
@@ -176,92 +186,76 @@ function Hero() {
           </a>
           <a className="nav-contact" href="#contact">
             <MessageSquareText size={18} />
-            Get in touch
+            联系我
           </a>
         </div>
       </nav>
 
-      <div className="hero-display">
-        <div className="giant-word giant-top" aria-hidden="true">
-          AGENT
-        </div>
-        <div className="giant-word giant-bottom" aria-hidden="true">
-          WORKFLOW
-        </div>
-
-        <div className="showcase-panel">
-          <div className="showcase-strip">
-            <span>AI Product · Agent Workflow · Software Engineering</span>
-          </div>
-
-          <div className="showcase-main">
-            <div className="showcase-copy">
-              <p className="eyebrow">Portfolio 2026</p>
-              <h1>{profile.name}</h1>
-              <p className="hero-title">{profile.title}</p>
-              <p className="hero-subtitle">{profile.subtitle}</p>
-              <div className="hero-actions">
-                <a className="primary-action" href="#projects">
-                  查看作品
-                  <ArrowUpRight size={20} />
-                </a>
-                <a className="secondary-action" href={profile.github} target="_blank" rel="noreferrer">
-                  GitHub
-                </a>
-              </div>
-            </div>
-
-            <PhotoFlipCarousel />
+      <div className="cinematic-hero-inner">
+        <div className="hero-title-block">
+          <p className="eyebrow">Portfolio 2026</p>
+          <h1>
+            LI JINGHANG
+            <span>PORTFOLIO</span>
+          </h1>
+          <p className="hero-script">AI Agent / Product / Workflow</p>
+          <p className="hero-subtitle">{profile.subtitle}</p>
+          <p className="hero-note">{profile.intro}</p>
+          <div className="hero-actions">
+            <a className="primary-action" href="#projects">
+              查看作品
+              <ArrowUpRight size={20} />
+            </a>
+            <a className="secondary-action" href={profile.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
           </div>
         </div>
 
-        <p className="hero-note">{profile.intro}</p>
+        <HeroShowreel />
       </div>
     </section>
   )
 }
 
-function PhotoFlipCarousel() {
-  const [activeIndex, setActiveIndex] = useState(0)
+function HeroShowreel() {
+  const [activeStep, setActiveStep] = useState(0)
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % heroPhotos.length)
-    }, 3200)
+      setActiveStep((current) => (current + 1) % storySteps.length)
+    }, 2400)
 
     return () => window.clearInterval(timer)
   }, [])
 
-  const getPosition = (index) => {
-    const total = heroPhotos.length
-    const offset = (index - activeIndex + total) % total
-
-    if (offset === 0) return 'is-center'
-    if (offset === 1) return 'is-right-1'
-    if (offset === 2) return 'is-right-2'
-    if (offset === 3) return 'is-right-3'
-    if (offset === total - 1) return 'is-left-1'
-    if (offset === total - 2) return 'is-left-2'
-    return 'is-left-3'
-  }
-
   return (
-    <div className="photo-flip-stage" aria-label="个人作品与生活照片轮播">
-      <div className="photo-flip-copy">
-        <span>Personal Catalog</span>
-        <strong>{heroPhotos[activeIndex].label}</strong>
-      </div>
-      <div className="photo-track">
-        {heroPhotos.map((photo, index) => (
-          <figure className={`photo-card ${getPosition(index)} fit-${photo.fit}`} key={photo.src}>
-            <img src={photo.src} alt={photo.label} />
-            <figcaption>{photo.label}</figcaption>
-          </figure>
+    <div className="hero-showreel" aria-label="作品与证书循环展示">
+      <div className="showreel-track">
+        {[...heroCards, ...heroCards].map((item, index) => (
+          <article className={`showreel-card is-${item.type}`} key={`${item.title}-${index}`}>
+            {item.src ? (
+              <img src={item.src} alt={item.title} />
+            ) : (
+              <div className="project-card-visual">
+                <span>{item.eyebrow}</span>
+                <strong>{item.title}</strong>
+              </div>
+            )}
+            <div className="showreel-card-copy">
+              <span>{item.eyebrow}</span>
+              <strong>{item.title}</strong>
+              <small>{item.text}</small>
+            </div>
+          </article>
         ))}
       </div>
-      <div className="photo-dots" aria-hidden="true">
-        {heroPhotos.map((photo, index) => (
-          <span className={index === activeIndex ? 'is-active' : ''} key={photo.src} />
+
+      <div className="story-progress" aria-label="作品集浏览流程">
+        {storySteps.map((step, index) => (
+          <span className={index === activeStep ? 'is-active' : ''} key={step}>
+            {step}
+          </span>
         ))}
       </div>
     </div>
