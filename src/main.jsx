@@ -202,6 +202,9 @@ function Hero() {
   return (
     <section className="hero portfolio-hero" id="top">
       <div className="hero-backdrop" aria-hidden="true">
+        <video className="backdrop-video" autoPlay muted loop playsInline poster="/hero/hero-work.jpg">
+          <source src="/hero/hero-bean.mp4" type="video/mp4" />
+        </video>
         <div className="backdrop-image" />
         <div className="backdrop-noise" />
       </div>
