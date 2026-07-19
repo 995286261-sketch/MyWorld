@@ -175,4 +175,4 @@ export const heroCards = [
   },
 ]
 
-export const SHOWREEL_SET_COUNT = 6
+export const SHOWREEL_SET_COUNT = 3

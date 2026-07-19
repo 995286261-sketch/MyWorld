@@ -515,7 +515,8 @@ main {
   display: flex;
   gap: 0;
   width: max-content;
-  transform: translateX(var(--drag-offset, 0px));
+  transform: translate3d(var(--drag-offset, 0px), 0, 0);
+  contain: layout paint style;
   will-change: transform;
 }
 
@@ -523,7 +524,9 @@ main {
   display: flex;
   gap: 0;
   width: max-content;
-  animation: showreelMove 30s linear infinite;
+  animation: showreelMove 36s linear infinite;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
   will-change: transform;
 }
 
@@ -543,6 +546,8 @@ main {
   height: clamp(194px, 12.4vw, 248px);
   flex: 0 0 auto;
   border-radius: 22px;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 
 .showreel-card {
@@ -555,7 +560,7 @@ main {
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(10px);
   cursor: pointer;
   transition:
     transform 220ms ease,
@@ -1034,10 +1039,10 @@ main {
 
 @keyframes showreelMove {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-16.6667%);
+    transform: translate3d(-33.3333%, 0, 0);
   }
 }
 
