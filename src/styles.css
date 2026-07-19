@@ -54,10 +54,10 @@ main {
   position: absolute;
   inset: -4%;
   background:
-    linear-gradient(90deg, rgba(9, 11, 15, 0.9) 0%, rgba(9, 11, 15, 0.42) 42%, rgba(9, 11, 15, 0.72) 100%),
-    linear-gradient(180deg, rgba(9, 11, 15, 0.36), rgba(9, 11, 15, 0.82)),
+    linear-gradient(90deg, rgba(9, 11, 15, 0.86) 0%, rgba(9, 11, 15, 0.34) 48%, rgba(9, 11, 15, 0.64) 100%),
+    linear-gradient(180deg, rgba(9, 11, 15, 0.22), rgba(9, 11, 15, 0.88)),
     url("/hero/hero-work.jpg") center / cover;
-  filter: saturate(0.92) contrast(1.06);
+  filter: saturate(0.96) contrast(1.08);
   transform: scale(1.02);
 }
 
@@ -66,9 +66,9 @@ main {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 74% 20%, rgba(202, 255, 85, 0.14), transparent 28%),
-    radial-gradient(circle at 24% 56%, rgba(96, 172, 255, 0.16), transparent 34%),
-    linear-gradient(180deg, transparent 0%, rgba(9, 11, 15, 0.88) 100%);
+    radial-gradient(circle at 60% 28%, rgba(202, 255, 85, 0.12), transparent 25%),
+    radial-gradient(circle at 20% 62%, rgba(80, 150, 220, 0.18), transparent 33%),
+    linear-gradient(180deg, transparent 0%, rgba(9, 11, 15, 0.9) 100%);
 }
 
 .backdrop-noise {
@@ -84,15 +84,21 @@ main {
 }
 
 .nav {
-  width: min(1700px, calc(100% - 64px));
-  margin: 0 auto;
-  height: 104px;
+  width: min(1360px, calc(100% - 96px));
+  margin: 24px auto 0;
+  height: 70px;
+  padding: 0 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   position: relative;
   z-index: 4;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+  background: rgba(18, 23, 28, 0.32);
+  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
 }
 
 .profile-chip,
@@ -112,9 +118,9 @@ main {
 }
 
 .avatar-mark {
-  width: 54px;
-  height: 54px;
-  border-radius: 18px;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
   display: grid;
   place-items: center;
   background: rgba(255, 255, 255, 0.08);
@@ -182,12 +188,12 @@ main {
 .cinematic-hero-inner {
   width: min(1700px, calc(100% - 64px));
   margin: 0 auto;
-  min-height: calc(100vh - 104px);
+  min-height: calc(100vh - 94px);
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 22px 0 28px;
+  justify-content: space-between;
+  padding: clamp(82px, 11vh, 132px) 0 26px;
 }
 
 .eyebrow,
@@ -204,16 +210,16 @@ main {
 }
 
 .hero-title-block {
-  width: min(900px, 78vw);
-  margin-left: clamp(24px, 12vw, 260px);
+  width: min(900px, 74vw);
+  margin-left: clamp(24px, 9vw, 180px);
   transform: translateY(-2px);
 }
 
 .hero-title-block h1 {
   margin: 0;
   max-width: 980px;
-  font-size: clamp(62px, 7.8vw, 132px);
-  line-height: 0.86;
+  font-size: clamp(68px, 7.3vw, 126px);
+  line-height: 0.88;
   letter-spacing: 0;
   font-weight: 930;
   text-transform: uppercase;
@@ -252,7 +258,7 @@ main {
 }
 
 .hero-subtitle {
-  margin: 28px 0 0;
+  margin: 30px 0 0;
   max-width: 620px;
   color: rgba(255, 255, 255, 0.82);
   font-size: 19px;
@@ -261,7 +267,7 @@ main {
 
 .hero-showreel {
   width: 100%;
-  margin-top: clamp(52px, 8vh, 86px);
+  margin-top: clamp(34px, 5vh, 56px);
   position: relative;
   overflow: hidden;
   padding: 4px 0 12px;
@@ -291,15 +297,15 @@ main {
 
 .showreel-set {
   display: flex;
-  gap: 22px;
-  padding-right: 22px;
+  gap: 24px;
+  padding-right: 24px;
 }
 
 .showreel-card {
-  width: 164px;
-  height: 228px;
+  width: clamp(168px, 11.5vw, 220px);
+  height: clamp(230px, 15.5vw, 304px);
   flex: 0 0 auto;
-  border-radius: 24px;
+  border-radius: 28px;
   position: relative;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.09);
