@@ -103,16 +103,32 @@ const navItems = [
 
 const heroCards = [
   {
+    src: '/hero/cards/card-internship-agent.png',
     title: 'InternshipAgent',
     eyebrow: 'AI求职Agent',
     type: 'project',
     visual: 'agent',
   },
   {
+    src: '/hero/cards/card-career-system.jpg',
     title: '职途星',
     eyebrow: '人岗匹配系统',
     type: 'project',
     visual: 'career',
+  },
+  {
+    src: '/hero/cards/card-github-project-publisher.png',
+    title: 'GitHub Project Publisher',
+    eyebrow: '项目发布Skill',
+    type: 'project',
+    visual: 'skill',
+  },
+  {
+    src: '/hero/cards/card-boom-app.jpg',
+    title: 'Boom音跃App',
+    eyebrow: 'AI音乐陪练',
+    type: 'project',
+    visual: 'app',
   },
   {
     src: '/hero/hero-award-boom.jpg',
@@ -127,6 +143,7 @@ const heroCards = [
     type: 'certificate',
   },
   {
+    src: '/hero/cards/card-fps-project-architect.png',
     title: 'AI Skill资产',
     eyebrow: 'Prompt工程',
     type: 'project',
