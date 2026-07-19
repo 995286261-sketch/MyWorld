@@ -38,7 +38,7 @@ const strengthIcons = {
   database: Database,
 }
 
-const showreelSets = [0]
+const showreelSets = [0, 1, 2]
 const sectionIds = ['top', ...navItems.map(([, href]) => href.replace('#', ''))]
 
 function ShowreelCardShell({ children, className = '' }) {
@@ -268,7 +268,6 @@ function HeroBackground() {
 function HeroShowreel() {
   const [isDragging, setIsDragging] = useState(false)
   const [isVisible, setIsVisible] = useState(true)
-  const [activeIndex, setActiveIndex] = useState(0)
   const [previewCard, setPreviewCard] = useState(null)
   const showreelRef = useRef(null)
   const offsetRef = useRef(0)
@@ -293,16 +292,6 @@ function HeroShowreel() {
     return () => observer.disconnect()
   }, [])
 
-  useEffect(() => {
-    if (!isVisible || isDragging || previewCard) return undefined
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((index) => (index + 1) % heroCards.length)
-    }, 2600)
-
-    return () => window.clearInterval(timer)
-  }, [isDragging, isVisible, previewCard])
-
   const setDragOffset = (value) => {
     targetOffsetRef.current = value
     if (!frameRef.current) {
@@ -324,7 +313,6 @@ function HeroShowreel() {
     lastMoveRef.current = { x: event.clientX, time: performance.now() }
     velocityRef.current = 0
     hasDragged.current = false
-    setActiveIndex(0)
     event.currentTarget.setPointerCapture(event.pointerId)
   }
 
@@ -373,14 +361,11 @@ function HeroShowreel() {
     setPreviewCard(item)
   }
 
-  const cardOffset = `calc(${activeIndex} * (clamp(138px, 8.8vw, 176px) + clamp(20px, 1.75vw, 30px)) * -1)`
-
   return (
     <>
       <div
         ref={showreelRef}
-        className={`hero-showreel ${isDragging ? 'is-dragging' : ''}`}
-        style={{ '--slide-offset': cardOffset }}
+        className={`hero-showreel ${isDragging ? 'is-dragging' : ''} ${isVisible ? 'is-visible' : ''}`}
         onPointerDown={startDrag}
         onPointerMove={moveDrag}
         onPointerUp={endDrag}
@@ -394,10 +379,6 @@ function HeroShowreel() {
                 {heroCards.map((item) => (
                   <ShowreelCardShell
                     className="showreel-glow"
-                    glowColor={
-                      item.type === 'certificate' ? '84 100 66' : item.type === 'life' ? '92 100 72' : '188 94 68'
-                    }
-                    glowIntensity={item.type === 'certificate' ? 0.9 : item.type === 'life' ? 0.58 : 0.72}
                     key={`${item.title}-${setIndex}`}
                   >
                     <button
