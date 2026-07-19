@@ -209,12 +209,14 @@ function Hero() {
         <div className="backdrop-noise" />
       </div>
 
-      <nav className="nav hero-nav">
-        <a className="profile-chip" href="#about">
-          <span className="avatar-mark">竞</span>
-          <span className="profile-copy">
-            <strong>{profile.name}</strong>
-            <small>Available for AI Product Internship</small>
+        <nav className="nav hero-nav">
+          <a className="profile-chip" href="#about">
+            <span className="avatar-mark">
+              <img src="/hero/profile-headshot.jpg" alt={`${profile.name} 证件照`} />
+            </span>
+            <span className="profile-copy">
+              <strong>{profile.name}</strong>
+              <small>Available for AI Product Internship</small>
           </span>
         </a>
 
