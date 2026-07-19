@@ -875,11 +875,32 @@ main {
 }
 
 .section {
+  position: relative;
   padding: 116px 0;
-  background: #f7f8fa;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(202, 255, 85, 0.08), transparent 26%),
+    radial-gradient(circle at 86% 34%, rgba(68, 139, 203, 0.12), transparent 32%),
+    linear-gradient(135deg, #0b1016 0%, #121820 46%, #080b10 100%);
+  overflow: hidden;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(180deg, transparent, #000 12%, #000 78%, transparent);
 }
 
 .section-inner {
+  position: relative;
+  z-index: 1;
   width: min(1700px, calc(100% - 64px));
   margin: 0 auto;
 }
@@ -893,8 +914,11 @@ main {
 
 .portrait-panel {
   min-height: 620px;
-  background: #17202a;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035)),
+    rgba(16, 22, 30, 0.74);
   color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 8px;
   padding: 34px;
   display: flex;
@@ -902,6 +926,8 @@ main {
   justify-content: space-between;
   overflow: hidden;
   position: relative;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(24px) saturate(1.12);
 }
 
 .portrait-panel::after {
@@ -909,7 +935,7 @@ main {
   position: absolute;
   inset: auto -20% -18% 10%;
   height: 280px;
-  background: linear-gradient(135deg, rgba(58, 145, 140, 0.55), rgba(220, 96, 72, 0.46));
+  background: linear-gradient(135deg, rgba(202, 255, 85, 0.48), rgba(64, 141, 192, 0.42));
   transform: skewY(-10deg);
 }
 
@@ -921,6 +947,7 @@ main {
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background:
+    radial-gradient(circle at 50% 42%, rgba(202, 255, 85, 0.14), transparent 28%),
     linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent),
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 16px);
 }
@@ -948,10 +975,11 @@ main {
 .section-heading h2,
 .contact-inner h2 {
   margin: 0;
-  color: #111820;
+  color: #ffffff;
   font-size: clamp(34px, 4vw, 68px);
   line-height: 1.06;
   letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .about-content p:not(.section-kicker),
@@ -959,7 +987,7 @@ main {
 .contact-inner p:not(.section-kicker) {
   margin: 28px 0 0;
   max-width: 980px;
-  color: #516070;
+  color: rgba(255, 255, 255, 0.68);
   font-size: 19px;
   line-height: 1.85;
 }
@@ -972,15 +1000,16 @@ main {
 }
 
 .stat {
-  background: #ffffff;
-  border: 1px solid #e4e8ec;
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 8px;
   padding: 24px;
+  backdrop-filter: blur(18px);
 }
 
 .stat strong {
   display: block;
-  color: #111820;
+  color: #caff55;
   font-size: 38px;
   line-height: 1;
 }
@@ -988,12 +1017,15 @@ main {
 .stat span {
   display: block;
   margin-top: 10px;
-  color: #697684;
+  color: rgba(255, 255, 255, 0.62);
   font-size: 15px;
 }
 
 .projects {
-  background: #ffffff;
+  background:
+    radial-gradient(circle at 72% 12%, rgba(202, 255, 85, 0.09), transparent 24%),
+    radial-gradient(circle at 16% 68%, rgba(68, 139, 203, 0.12), transparent 30%),
+    linear-gradient(135deg, #0a0f15 0%, #101821 52%, #090c12 100%);
 }
 
 .section-heading {
@@ -1018,8 +1050,12 @@ main {
 .project-card,
 .strength-card {
   border-radius: 8px;
-  border: 1px solid #e5e9ee;
-  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.045)),
+    rgba(15, 21, 29, 0.72);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(22px) saturate(1.12);
 }
 
 .project-card {
@@ -1029,13 +1065,16 @@ main {
   flex-direction: column;
   justify-content: space-between;
   transition:
-    transform 180ms ease,
-    box-shadow 180ms ease;
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    background-color 240ms ease;
 }
 
 .project-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 24px 60px rgba(25, 35, 45, 0.12);
+  transform: translateY(-6px);
+  border-color: rgba(202, 255, 85, 0.32);
+  box-shadow: 0 30px 86px rgba(0, 0, 0, 0.34), 0 0 38px rgba(202, 255, 85, 0.08);
 }
 
 .project-tag {
@@ -1048,14 +1087,14 @@ main {
 .project-card h3,
 .strength-card h3 {
   margin: 0;
-  color: #111820;
+  color: #ffffff;
   font-size: 28px;
   letter-spacing: 0;
 }
 
 .project-card p,
 .strength-card p {
-  color: #566474;
+  color: rgba(255, 255, 255, 0.66);
   line-height: 1.78;
   font-size: 17px;
 }
@@ -1077,11 +1116,12 @@ main {
 }
 
 .project-bottom li {
-  border: 1px solid #dfe5ea;
-  color: #43515f;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.72);
   border-radius: 999px;
   padding: 8px 12px;
   font-size: 14px;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .project-bottom a {
@@ -1091,8 +1131,9 @@ main {
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  background: #17202a;
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .project-bottom a:hover {
@@ -1115,6 +1156,16 @@ main {
 .strength-card {
   padding: 30px;
   min-height: 300px;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.strength-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(202, 255, 85, 0.32);
+  box-shadow: 0 30px 86px rgba(0, 0, 0, 0.34), 0 0 38px rgba(202, 255, 85, 0.08);
 }
 
 .strength-icon {
@@ -1124,8 +1175,9 @@ main {
   place-items: center;
   border-radius: 8px;
   margin-bottom: 28px;
-  color: #ffffff;
-  background: #2f8f93;
+  color: #101820;
+  background: #caff55;
+  box-shadow: 0 18px 40px rgba(202, 255, 85, 0.16);
 }
 
 .contact-section {
@@ -1133,13 +1185,31 @@ main {
   display: grid;
   place-items: center;
   background:
-    linear-gradient(135deg, rgba(17, 24, 32, 0.96), rgba(33, 47, 57, 0.92)),
-    #111820;
+    radial-gradient(circle at 70% 18%, rgba(202, 255, 85, 0.12), transparent 24%),
+    radial-gradient(circle at 18% 78%, rgba(68, 139, 203, 0.16), transparent 34%),
+    linear-gradient(135deg, rgba(9, 13, 18, 0.98), rgba(18, 25, 34, 0.96)),
+    #090d12;
   color: #ffffff;
   padding: 90px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(180deg, transparent, #000 12%, #000 86%);
 }
 
 .contact-inner {
+  position: relative;
+  z-index: 1;
   width: min(1700px, calc(100% - 64px));
   margin: 0 auto;
 }
