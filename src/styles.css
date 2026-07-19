@@ -608,9 +608,10 @@ main {
 }
 
 .showreel-card-copy strong {
-  font-size: 18px;
-  line-height: 1.1;
+  font-size: clamp(15px, 0.95vw, 18px);
+  line-height: 1.16;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .hero-note {

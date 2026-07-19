@@ -116,13 +116,13 @@ const heroCards = [
   },
   {
     src: '/hero/hero-award-boom.jpg',
-    title: 'Boom音跃App',
+    title: '浙江省大学生多媒体设计竞赛',
     eyebrow: '省级二等奖',
     type: 'certificate',
   },
   {
     src: '/hero/hero-award-service.jpg',
-    title: '服务外包创新创业',
+    title: '中国大学生服务外包创新创业大赛',
     eyebrow: '东部赛区三等奖',
     type: 'certificate',
   },
