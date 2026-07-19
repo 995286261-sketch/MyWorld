@@ -1,0 +1,29 @@
+.blur-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.blur-text-unit {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(var(--blur-y, 18px));
+  animation: blurTextIn var(--blur-duration, 0.56s) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: var(--blur-delay, 0ms);
+  will-change: opacity, filter, transform;
+}
+
+@keyframes blurTextIn {
+  58% {
+    opacity: 0.64;
+    filter: blur(4px);
+    transform: translateY(calc(var(--blur-y, 18px) * -0.12));
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}

@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react'
 import BorderGlow from './components/BorderGlow'
+import BlurText from './components/BlurText'
 import LiquidEther from './components/LiquidEther'
 import SplitText from './components/SplitText'
 import {
@@ -114,8 +115,12 @@ function Hero() {
             />
           </h1>
           <div className={`hero-copy ${isHeroCopyVisible ? 'is-copy-visible' : ''}`}>
-            <p className="hero-subtitle">{profile.subtitle}</p>
-            <p className="hero-note">{profile.intro}</p>
+            {isHeroCopyVisible && (
+              <>
+                <BlurText text={profile.subtitle} className="hero-subtitle" delay={62} animateBy="words" direction="bottom" />
+                <BlurText text={profile.intro} className="hero-note" delay={46} animateBy="words" direction="bottom" />
+              </>
+            )}
           </div>
         </div>
 
