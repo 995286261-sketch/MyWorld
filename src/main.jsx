@@ -171,25 +171,52 @@ function HeroBackground() {
 
 function HeroShowreel() {
   const [isDragging, setIsDragging] = useState(false)
-  const [trackOffset, setTrackOffset] = useState(0)
   const [previewCard, setPreviewCard] = useState(null)
+  const showreelRef = useRef(null)
+  const offsetRef = useRef(0)
+  const targetOffsetRef = useRef(0)
+  const velocityRef = useRef(0)
+  const frameRef = useRef(null)
+  const glideFrameRef = useRef(null)
+  const lastMoveRef = useRef({ x: 0, time: 0 })
   const dragStart = useRef({ x: 0, offset: 0 })
   const hasDragged = useRef(false)
 
+  const setDragOffset = (value) => {
+    targetOffsetRef.current = value
+    if (!frameRef.current) {
+      frameRef.current = window.requestAnimationFrame(() => {
+        offsetRef.current = targetOffsetRef.current
+        showreelRef.current?.style.setProperty('--drag-offset', `${offsetRef.current}px`)
+        frameRef.current = null
+      })
+    }
+  }
+
   const startDrag = (event) => {
+    if (glideFrameRef.current) {
+      window.cancelAnimationFrame(glideFrameRef.current)
+      glideFrameRef.current = null
+    }
     setIsDragging(true)
-    dragStart.current = { x: event.clientX, offset: trackOffset }
+    dragStart.current = { x: event.clientX, offset: offsetRef.current }
+    lastMoveRef.current = { x: event.clientX, time: performance.now() }
+    velocityRef.current = 0
     hasDragged.current = false
     event.currentTarget.setPointerCapture(event.pointerId)
   }
 
   const moveDrag = (event) => {
     if (!isDragging) return
+    const now = performance.now()
     const distance = event.clientX - dragStart.current.x
+    const elapsed = Math.max(now - lastMoveRef.current.time, 16)
     if (Math.abs(distance) > 6) {
       hasDragged.current = true
     }
-    setTrackOffset(dragStart.current.offset + distance)
+    velocityRef.current = ((event.clientX - lastMoveRef.current.x) / elapsed) * 16
+    lastMoveRef.current = { x: event.clientX, time: now }
+    setDragOffset(dragStart.current.offset + distance)
   }
 
   const endDrag = (event) => {
@@ -197,7 +224,27 @@ function HeroShowreel() {
       event.currentTarget.releasePointerCapture(event.pointerId)
     }
     setIsDragging(false)
+
+    let velocity = velocityRef.current
+    const glide = () => {
+      velocity *= 0.92
+      if (Math.abs(velocity) < 0.18) {
+        glideFrameRef.current = null
+        return
+      }
+      setDragOffset(targetOffsetRef.current + velocity)
+      glideFrameRef.current = window.requestAnimationFrame(glide)
+    }
+    glideFrameRef.current = window.requestAnimationFrame(glide)
   }
+
+  useEffect(
+    () => () => {
+      if (frameRef.current) window.cancelAnimationFrame(frameRef.current)
+      if (glideFrameRef.current) window.cancelAnimationFrame(glideFrameRef.current)
+    },
+    [],
+  )
 
   const openPreview = (item) => {
     if (hasDragged.current) return
@@ -207,8 +254,8 @@ function HeroShowreel() {
   return (
     <>
       <div
+        ref={showreelRef}
         className={`hero-showreel ${isDragging ? 'is-dragging' : ''}`}
-        style={{ '--drag-offset': `${trackOffset}px` }}
         onPointerDown={startDrag}
         onPointerMove={moveDrag}
         onPointerUp={endDrag}

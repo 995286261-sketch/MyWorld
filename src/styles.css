@@ -471,6 +471,11 @@ main {
   cursor: grabbing;
 }
 
+.hero-showreel.is-dragging .showreel-glow,
+.hero-showreel.is-dragging .showreel-card {
+  pointer-events: none;
+}
+
 .showreel-track {
   display: flex;
   gap: 0;
