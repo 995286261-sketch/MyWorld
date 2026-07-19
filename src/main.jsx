@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowUpRight,
@@ -100,6 +100,37 @@ const navItems = [
   ['联系', '#contact'],
 ]
 
+const heroPhotos = [
+  {
+    src: '/hero/hero-work.jpg',
+    label: 'AI 工具实战',
+  },
+  {
+    src: '/hero/hero-award-service.jpg',
+    label: '东部赛区获奖',
+  },
+  {
+    src: '/hero/hero-award-boom.jpg',
+    label: '省级竞赛获奖',
+  },
+  {
+    src: '/hero/hero-climb-1.jpg',
+    label: '攀岩训练',
+  },
+  {
+    src: '/hero/hero-climb-2.jpg',
+    label: '持续挑战',
+  },
+  {
+    src: '/hero/hero-portrait.jpg',
+    label: '个人状态',
+  },
+  {
+    src: '/hero/hero-driving.jpg',
+    label: '生活记录',
+  },
+]
+
 function App() {
   return (
     <main>
@@ -173,23 +204,60 @@ function Hero() {
               </div>
             </div>
 
-            <div className="agent-visual" aria-hidden="true">
-              <div className="agent-orbit">
-                <span>JD</span>
-                <span>CV</span>
-                <span>AI</span>
-              </div>
-              <div className="agent-core">
-                <BrainCircuit size={76} />
-                <strong>Ask<br />About Me</strong>
-              </div>
-            </div>
+            <PhotoFlipCarousel />
           </div>
         </div>
 
         <p className="hero-note">{profile.intro}</p>
       </div>
     </section>
+  )
+}
+
+function PhotoFlipCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % heroPhotos.length)
+    }, 3200)
+
+    return () => window.clearInterval(timer)
+  }, [])
+
+  const getPosition = (index) => {
+    const total = heroPhotos.length
+    const offset = (index - activeIndex + total) % total
+
+    if (offset === 0) return 'is-center'
+    if (offset === 1) return 'is-right-1'
+    if (offset === 2) return 'is-right-2'
+    if (offset === 3) return 'is-right-3'
+    if (offset === total - 1) return 'is-left-1'
+    if (offset === total - 2) return 'is-left-2'
+    return 'is-left-3'
+  }
+
+  return (
+    <div className="photo-flip-stage" aria-label="个人作品与生活照片轮播">
+      <div className="photo-flip-copy">
+        <span>Personal Catalog</span>
+        <strong>{heroPhotos[activeIndex].label}</strong>
+      </div>
+      <div className="photo-track">
+        {heroPhotos.map((photo, index) => (
+          <figure className={`photo-card ${getPosition(index)}`} key={photo.src}>
+            <img src={photo.src} alt={photo.label} />
+            <figcaption>{photo.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="photo-dots" aria-hidden="true">
+        {heroPhotos.map((photo, index) => (
+          <span className={index === activeIndex ? 'is-active' : ''} key={photo.src} />
+        ))}
+      </div>
+    </div>
   )
 }
 
