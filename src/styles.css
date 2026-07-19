@@ -494,8 +494,8 @@ main {
   margin-top: auto;
   position: relative;
   overflow: hidden;
-  padding: 16px 0 0;
-  transform: translateY(clamp(-56px, -4.8vh, -38px));
+  padding: 28px 0 0;
+  transform: translateY(clamp(-42px, -3.6vh, -26px));
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   cursor: grab;
   user-select: none;
@@ -515,8 +515,9 @@ main {
   display: flex;
   gap: 0;
   width: max-content;
-  transform: translate3d(var(--drag-offset, 0px), 0, 0);
+  transform: translate3d(calc(var(--slide-offset, 0px) + var(--drag-offset, 0px)), 0, 0);
   contain: layout paint style;
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
@@ -524,14 +525,12 @@ main {
   display: flex;
   gap: 0;
   width: max-content;
-  animation: showreelMove 36s linear infinite;
   backface-visibility: hidden;
   transform: translate3d(0, 0, 0);
-  will-change: transform;
 }
 
-.hero-showreel.is-dragging .showreel-marquee {
-  animation-play-state: paused;
+.hero-showreel.is-dragging .showreel-track {
+  transition: none;
 }
 
 .showreel-set {
@@ -1058,15 +1057,6 @@ main {
   border-color: rgba(202, 255, 85, 0.5);
   background: rgba(255, 255, 255, 0.16);
   box-shadow: 0 14px 34px rgba(202, 255, 85, 0.12);
-}
-
-@keyframes showreelMove {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-33.3333%, 0, 0);
-  }
 }
 
 .section {

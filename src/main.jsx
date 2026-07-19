@@ -21,7 +21,6 @@ import LiquidEther from './components/LiquidEther'
 import SplitText from './components/SplitText'
 import TargetCursor from './components/TargetCursor'
 import {
-  SHOWREEL_SET_COUNT,
   aboutProfile,
   heroCards,
   navItems,
@@ -39,10 +38,10 @@ const strengthIcons = {
   database: Database,
 }
 
-const showreelSets = Array.from({ length: SHOWREEL_SET_COUNT }, (_, index) => index)
+const showreelSets = [0]
 const sectionIds = ['top', ...navItems.map(([, href]) => href.replace('#', ''))]
 
-function BorderGlow({ children, className = '' }) {
+function ShowreelCardShell({ children, className = '' }) {
   return <div className={className}>{children}</div>
 }
 
@@ -251,6 +250,7 @@ function HeroBackground() {
 
 function HeroShowreel() {
   const [isDragging, setIsDragging] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(0)
   const [previewCard, setPreviewCard] = useState(null)
   const showreelRef = useRef(null)
   const offsetRef = useRef(0)
@@ -261,6 +261,16 @@ function HeroShowreel() {
   const lastMoveRef = useRef({ x: 0, time: 0 })
   const dragStart = useRef({ x: 0, offset: 0 })
   const hasDragged = useRef(false)
+
+  useEffect(() => {
+    if (isDragging || previewCard) return undefined
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % heroCards.length)
+    }, 2600)
+
+    return () => window.clearInterval(timer)
+  }, [isDragging, previewCard])
 
   const setDragOffset = (value) => {
     targetOffsetRef.current = value
@@ -283,6 +293,7 @@ function HeroShowreel() {
     lastMoveRef.current = { x: event.clientX, time: performance.now() }
     velocityRef.current = 0
     hasDragged.current = false
+    setActiveIndex(0)
     event.currentTarget.setPointerCapture(event.pointerId)
   }
 
@@ -331,11 +342,14 @@ function HeroShowreel() {
     setPreviewCard(item)
   }
 
+  const cardOffset = `calc(${activeIndex} * (clamp(138px, 8.8vw, 176px) + clamp(20px, 1.75vw, 30px)) * -1)`
+
   return (
     <>
       <div
         ref={showreelRef}
         className={`hero-showreel ${isDragging ? 'is-dragging' : ''}`}
+        style={{ '--slide-offset': cardOffset }}
         onPointerDown={startDrag}
         onPointerMove={moveDrag}
         onPointerUp={endDrag}
@@ -347,7 +361,7 @@ function HeroShowreel() {
             {showreelSets.map((setIndex) => (
               <div className="showreel-set" aria-hidden={setIndex > 0} key={setIndex}>
                 {heroCards.map((item) => (
-                  <BorderGlow
+                  <ShowreelCardShell
                     className="showreel-glow"
                     glowColor={
                       item.type === 'certificate' ? '84 100 66' : item.type === 'life' ? '92 100 72' : '188 94 68'
@@ -374,7 +388,7 @@ function HeroShowreel() {
                         </div>
                       )}
                     </button>
-                  </BorderGlow>
+                  </ShowreelCardShell>
                 ))}
               </div>
             ))}

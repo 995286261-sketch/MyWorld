@@ -144,6 +144,7 @@ function ElectricBorder({
     if (!ctx) return undefined
 
     let frame = 0
+    let isVisible = false
     let width = 1
     let height = 1
     let dpr = 1
@@ -173,16 +174,32 @@ function ElectricBorder({
       drawPath(ctx, width, height, borderRadius, time + 1.1, chaos * 0.55, '#f7fff9', 0.72, 0.85, 5)
       drawBolts(ctx, width, height, borderRadius, time, chaos, color)
 
-      frame = window.requestAnimationFrame(render)
+      if (isVisible) frame = window.requestAnimationFrame(render)
     }
 
     const resizeObserver = new ResizeObserver(resize)
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting
+        if (isVisible && !frame) {
+          start = performance.now()
+          frame = window.requestAnimationFrame(render)
+        }
+        if (!isVisible && frame) {
+          window.cancelAnimationFrame(frame)
+          frame = 0
+        }
+      },
+      { rootMargin: '160px' },
+    )
+
     resizeObserver.observe(container)
+    intersectionObserver.observe(container)
     resize()
-    frame = window.requestAnimationFrame(render)
 
     return () => {
       resizeObserver.disconnect()
+      intersectionObserver.disconnect()
       window.cancelAnimationFrame(frame)
     }
   }, [accentColor, borderRadius, chaos, color, speed])

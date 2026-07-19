@@ -174,5 +174,3 @@ export const heroCards = [
     type: 'life',
   },
 ]
-
-export const SHOWREEL_SET_COUNT = 3
