@@ -416,11 +416,17 @@ main {
   width: max-content;
   transform: translateX(var(--drag-offset, 0px));
   will-change: transform;
-  animation: showreelMove 30s linear infinite;
 }
 
-.hero-showreel:hover .showreel-track,
-.hero-showreel.is-dragging .showreel-track {
+.showreel-marquee {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: showreelMove 30s linear infinite;
+  will-change: transform;
+}
+
+.hero-showreel.is-dragging .showreel-marquee {
   animation-play-state: paused;
 }
 
@@ -820,10 +826,10 @@ main {
 
 @keyframes showreelMove {
   from {
-    transform: translateX(var(--drag-offset, 0px));
+    transform: translateX(0);
   }
   to {
-    transform: translateX(calc(-16.6667% + var(--drag-offset, 0px)));
+    transform: translateX(-16.6667%);
   }
 }
 
@@ -1153,6 +1159,11 @@ main {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+
+  .showreel-marquee {
+    animation-duration: 30s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 

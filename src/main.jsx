@@ -301,32 +301,34 @@ function HeroShowreel() {
       aria-label="作品与证书循环展示"
     >
       <div className="showreel-track">
-        {showreelSets.map((setIndex) => (
-          <div className="showreel-set" aria-hidden={setIndex > 0} key={setIndex}>
-            {heroCards.map((item) => (
-              <BorderGlow
-                className="showreel-glow"
-                glowColor={item.type === 'certificate' ? '84 100 66' : item.type === 'life' ? '92 100 72' : '188 94 68'}
-                glowIntensity={item.type === 'certificate' ? 0.9 : item.type === 'life' ? 0.58 : 0.72}
-                key={`${item.title}-${setIndex}`}
-              >
-                <article className={`showreel-card is-${item.type}`}>
-                  {item.src ? (
-                    <img src={item.src} alt={item.title} draggable="false" />
-                  ) : (
-                    <ProjectCardVisual type={item.visual} />
-                  )}
-                  {item.type !== 'life' && (
-                    <div className="showreel-card-copy">
-                      <span>{item.eyebrow}</span>
-                      <strong>{item.title}</strong>
-                    </div>
-                  )}
-                </article>
-              </BorderGlow>
-            ))}
-          </div>
-        ))}
+        <div className="showreel-marquee">
+          {showreelSets.map((setIndex) => (
+            <div className="showreel-set" aria-hidden={setIndex > 0} key={setIndex}>
+              {heroCards.map((item) => (
+                <BorderGlow
+                  className="showreel-glow"
+                  glowColor={item.type === 'certificate' ? '84 100 66' : item.type === 'life' ? '92 100 72' : '188 94 68'}
+                  glowIntensity={item.type === 'certificate' ? 0.9 : item.type === 'life' ? 0.58 : 0.72}
+                  key={`${item.title}-${setIndex}`}
+                >
+                  <article className={`showreel-card is-${item.type}`}>
+                    {item.src ? (
+                      <img src={item.src} alt={item.title} draggable="false" />
+                    ) : (
+                      <ProjectCardVisual type={item.visual} />
+                    )}
+                    {item.type !== 'life' && (
+                      <div className="showreel-card-copy">
+                        <span>{item.eyebrow}</span>
+                        <strong>{item.title}</strong>
+                      </div>
+                    )}
+                  </article>
+                </BorderGlow>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   )
