@@ -1386,9 +1386,25 @@ main {
 
 .projects {
   background:
-    radial-gradient(circle at 72% 12%, rgba(202, 255, 85, 0.09), transparent 24%),
-    radial-gradient(circle at 16% 68%, rgba(68, 139, 203, 0.12), transparent 30%),
+    radial-gradient(circle at 82% 8%, rgba(202, 255, 85, 0.11), transparent 24%),
+    radial-gradient(circle at 16% 68%, rgba(68, 139, 203, 0.14), transparent 30%),
     linear-gradient(135deg, #0a0f15 0%, #101821 52%, #090c12 100%);
+}
+
+.projects-rays {
+  opacity: 0.78;
+  mix-blend-mode: screen;
+}
+
+.projects::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8, 12, 17, 0.7), rgba(8, 12, 17, 0.1) 48%, rgba(8, 12, 17, 0.5)),
+    linear-gradient(180deg, rgba(8, 12, 17, 0.48), transparent 32%, rgba(8, 12, 17, 0.62));
 }
 
 .section-heading {

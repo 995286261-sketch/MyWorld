@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import ElectricBorder from './components/ElectricBorder'
 import LiquidEther from './components/LiquidEther'
+import SideRays from './components/SideRays'
 import SplitText from './components/SplitText'
 import TargetCursor from './components/TargetCursor'
 import {
@@ -575,6 +576,20 @@ function About() {
 function Projects() {
   return (
     <section className="section projects" id="projects">
+      <SideRays
+        className="projects-rays"
+        speed={1.55}
+        rayColor1="#caff55"
+        rayColor2="#1fa2b6"
+        intensity={1.35}
+        spread={1.9}
+        origin="top-right"
+        tilt={-10}
+        saturation={1.2}
+        blend={0.68}
+        falloff={1.75}
+        opacity={0.78}
+      />
       <div className="section-inner">
         <div className="section-heading">
           <p className="section-kicker">精选项目</p>
