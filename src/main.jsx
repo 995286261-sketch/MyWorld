@@ -104,30 +104,37 @@ const heroPhotos = [
   {
     src: '/hero/hero-work.jpg',
     label: 'AI 工具实战',
+    fit: 'cover',
   },
   {
     src: '/hero/hero-award-service.jpg',
     label: '东部赛区获奖',
+    fit: 'contain',
   },
   {
     src: '/hero/hero-award-boom.jpg',
     label: '省级竞赛获奖',
+    fit: 'contain',
   },
   {
     src: '/hero/hero-climb-1.jpg',
     label: '攀岩训练',
+    fit: 'cover',
   },
   {
     src: '/hero/hero-climb-2.jpg',
     label: '持续挑战',
+    fit: 'cover',
   },
   {
     src: '/hero/hero-portrait.jpg',
     label: '个人状态',
+    fit: 'cover',
   },
   {
     src: '/hero/hero-driving.jpg',
     label: '生活记录',
+    fit: 'cover',
   },
 ]
 
@@ -246,7 +253,7 @@ function PhotoFlipCarousel() {
       </div>
       <div className="photo-track">
         {heroPhotos.map((photo, index) => (
-          <figure className={`photo-card ${getPosition(index)}`} key={photo.src}>
+          <figure className={`photo-card ${getPosition(index)} fit-${photo.fit}`} key={photo.src}>
             <img src={photo.src} alt={photo.label} />
             <figcaption>{photo.label}</figcaption>
           </figure>
