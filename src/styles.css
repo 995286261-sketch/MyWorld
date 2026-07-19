@@ -304,11 +304,15 @@ main {
   padding-right: 24px;
 }
 
+.showreel-glow,
 .showreel-card {
   width: clamp(168px, 11.5vw, 220px);
   height: clamp(230px, 15.5vw, 304px);
   flex: 0 0 auto;
   border-radius: 28px;
+}
+
+.showreel-card {
   position: relative;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.09);

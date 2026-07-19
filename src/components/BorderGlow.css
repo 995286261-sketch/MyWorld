@@ -1,0 +1,89 @@
+.border-glow-card {
+  --edge-proximity: 0;
+  --cursor-angle: 45deg;
+  --border-radius: 28px;
+  --glow-padding: 34px;
+  --cone-spread: 26;
+  --fill-opacity: 0.22;
+
+  position: relative;
+  display: grid;
+  border-radius: var(--border-radius);
+  isolation: isolate;
+}
+
+.border-glow-card::before,
+.border-glow-card::after,
+.border-glow-card > .edge-light,
+.border-glow-card > .cursor-light {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.border-glow-card::before {
+  inset: 0;
+  z-index: 3;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgba(10, 14, 18, 0.05), rgba(10, 14, 18, 0.05)) padding-box,
+    conic-gradient(
+        from var(--cursor-angle) at 50% 50%,
+        transparent 0%,
+        var(--glow-color-10) calc(var(--cone-spread) * 0.5%),
+        var(--glow-color) calc(var(--cone-spread) * 1%),
+        var(--glow-color-10) calc(var(--cone-spread) * 1.7%),
+        transparent calc(var(--cone-spread) * 2.2%),
+        transparent 100%
+      )
+      border-box;
+}
+
+.border-glow-card::after {
+  inset: 1px;
+  z-index: 2;
+  background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), var(--glow-color-20), transparent 44%);
+  mix-blend-mode: screen;
+}
+
+.border-glow-card > .edge-light {
+  inset: calc(var(--glow-padding) * -1);
+  z-index: 1;
+  background: conic-gradient(
+    from var(--cursor-angle) at 50% 50%,
+    transparent 0%,
+    var(--glow-color-10) 6%,
+    var(--glow-color-45) 10%,
+    transparent 18%,
+    transparent 100%
+  );
+  filter: blur(18px);
+  mix-blend-mode: plus-lighter;
+}
+
+.border-glow-card > .cursor-light {
+  width: 74px;
+  height: 74px;
+  left: var(--pointer-x, 50%);
+  top: var(--pointer-y, 50%);
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, var(--glow-color-30), transparent 68%);
+  mix-blend-mode: screen;
+}
+
+.border-glow-card:hover::before,
+.border-glow-card:hover::after,
+.border-glow-card:hover > .edge-light,
+.border-glow-card:hover > .cursor-light {
+  opacity: calc(var(--edge-proximity) / 100);
+}
+
+.border-glow-inner {
+  position: relative;
+  z-index: 2;
+  display: contents;
+}

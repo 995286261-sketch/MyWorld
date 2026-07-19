@@ -15,6 +15,7 @@ import {
   Sparkles,
   Workflow,
 } from 'lucide-react'
+import BorderGlow from './components/BorderGlow'
 import SplitText from './components/SplitText'
 import './styles.css'
 
@@ -278,17 +279,24 @@ function HeroShowreel() {
         {showreelSets.map((setIndex) => (
           <div className="showreel-set" aria-hidden={setIndex > 0} key={setIndex}>
             {heroCards.map((item) => (
-              <article className={`showreel-card is-${item.type}`} key={`${item.title}-${setIndex}`}>
-                {item.src ? (
-                  <img src={item.src} alt={item.title} draggable="false" />
-                ) : (
-                  <ProjectCardVisual type={item.visual} />
-                )}
-                <div className="showreel-card-copy">
-                  <span>{item.eyebrow}</span>
-                  <strong>{item.title}</strong>
-                </div>
-              </article>
+              <BorderGlow
+                className="showreel-glow"
+                glowColor={item.type === 'certificate' ? '84 100 66' : '188 94 68'}
+                glowIntensity={item.type === 'certificate' ? 0.9 : 0.72}
+                key={`${item.title}-${setIndex}`}
+              >
+                <article className={`showreel-card is-${item.type}`}>
+                  {item.src ? (
+                    <img src={item.src} alt={item.title} draggable="false" />
+                  ) : (
+                    <ProjectCardVisual type={item.visual} />
+                  )}
+                  <div className="showreel-card-copy">
+                    <span>{item.eyebrow}</span>
+                    <strong>{item.title}</strong>
+                  </div>
+                </article>
+              </BorderGlow>
             ))}
           </div>
         ))}
