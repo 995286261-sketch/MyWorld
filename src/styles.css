@@ -1460,19 +1460,30 @@ main {
   margin-top: 54px;
 }
 
+.strength-electric {
+  height: 100%;
+}
+
 .strength-card {
   padding: 30px;
   min-height: 300px;
+  height: 100%;
+  border-color: rgba(255, 255, 255, 0.11);
+  overflow: hidden;
   transition:
     transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 240ms ease,
     box-shadow 240ms ease;
 }
 
-.strength-card:hover {
+.strength-electric:hover .strength-card {
   transform: translateY(-6px);
-  border-color: rgba(202, 255, 85, 0.32);
-  box-shadow: 0 30px 86px rgba(0, 0, 0, 0.34), 0 0 38px rgba(202, 255, 85, 0.08);
+  border-color: rgba(202, 255, 85, 0.2);
+  background:
+    radial-gradient(circle at 28% 18%, rgba(202, 255, 85, 0.08), transparent 34%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.118), rgba(255, 255, 255, 0.052)),
+    rgba(15, 21, 29, 0.72);
+  box-shadow: 0 30px 86px rgba(0, 0, 0, 0.34), 0 0 38px rgba(202, 255, 85, 0.1);
 }
 
 .strength-icon {

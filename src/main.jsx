@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react'
 import BorderGlow from './components/BorderGlow'
+import ElectricBorder from './components/ElectricBorder'
 import LiquidEther from './components/LiquidEther'
 import SplitText from './components/SplitText'
 import TargetCursor from './components/TargetCursor'
@@ -590,13 +591,15 @@ function Strengths() {
             const Icon = strengthIcons[icon] || Sparkles
 
             return (
-              <article className="strength-card" key={title}>
-                <div className="strength-icon">
-                  <Icon size={24} />
-                </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
+              <ElectricBorder className="strength-electric" color="#caff55" speed={3.4} intensity={0.42} key={title}>
+                <article className="strength-card">
+                  <div className="strength-icon">
+                    <Icon size={24} />
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              </ElectricBorder>
             )
           })}
         </div>

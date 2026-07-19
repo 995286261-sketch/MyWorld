@@ -1,0 +1,61 @@
+.electric-border {
+  position: relative;
+  border-radius: var(--electric-radius, 8px);
+  isolation: isolate;
+}
+
+.electric-border-line,
+.electric-border-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: calc(var(--electric-intensity, 0.42) * 0.72);
+  transition: opacity 220ms ease, filter 220ms ease;
+}
+
+.electric-border-line {
+  z-index: 2;
+  padding: 1px;
+  background:
+    linear-gradient(90deg, transparent, var(--electric-color), transparent) 0 0 / 220% 1px no-repeat,
+    linear-gradient(180deg, transparent, var(--electric-color), transparent) 100% 0 / 1px 220% no-repeat,
+    linear-gradient(270deg, transparent, var(--electric-color), transparent) 100% 100% / 220% 1px no-repeat,
+    linear-gradient(0deg, transparent, var(--electric-color), transparent) 0 100% / 1px 220% no-repeat;
+  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--electric-color), transparent 35%));
+  animation: electricTravel var(--electric-speed, 3.2s) linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.electric-border-glow {
+  z-index: 0;
+  background:
+    radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--electric-color), transparent 70%), transparent 32%),
+    radial-gradient(circle at 82% 70%, rgba(31, 162, 182, 0.16), transparent 34%);
+  filter: blur(18px);
+}
+
+.electric-border-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.electric-border:hover .electric-border-line,
+.electric-border:hover .electric-border-glow {
+  opacity: 1;
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--electric-color), transparent 20%));
+}
+
+@keyframes electricTravel {
+  from {
+    background-position: -120% 0, 100% -120%, 220% 100%, 0 220%;
+  }
+  to {
+    background-position: 220% 0, 100% 220%, -120% 100%, 0 -120%;
+  }
+}
