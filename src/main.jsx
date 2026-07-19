@@ -119,7 +119,6 @@ function Hero() {
 
 function HeroBackground() {
   const videoRef = useRef(null)
-  const [isVideoReady, setIsVideoReady] = useState(false)
 
   useEffect(() => {
     const video = videoRef.current
@@ -127,9 +126,7 @@ function HeroBackground() {
 
     const tryPlay = () => {
       video.muted = true
-      video.play().catch(() => {
-        setIsVideoReady(false)
-      })
+      video.play().catch(() => {})
     }
 
     tryPlay()
@@ -145,7 +142,7 @@ function HeroBackground() {
   }, [])
 
   return (
-    <div className={`hero-backdrop ${isVideoReady ? 'is-video-ready' : ''}`} aria-hidden="true">
+    <div className="hero-backdrop" aria-hidden="true">
       <div className="backdrop-image" />
       <video
         ref={videoRef}
@@ -156,10 +153,8 @@ function HeroBackground() {
         playsInline
         preload="auto"
         poster="/hero/hero-work.jpg"
-        onCanPlay={() => setIsVideoReady(true)}
-        onPlaying={() => setIsVideoReady(true)}
       >
-        <source src="/hero/hero-bean.mp4?v=3df4747" type="video/mp4" />
+        <source src="/hero/hero-bean.mp4?v=c3e7bcc" type="video/mp4" />
       </video>
       <div className="backdrop-noise" />
     </div>
