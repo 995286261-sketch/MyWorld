@@ -111,11 +111,21 @@ const heroCards = [
     visual: 'agent',
   },
   {
+    src: '/hero/cards/life-study.jpg',
+    title: 'Study moment',
+    type: 'life',
+  },
+  {
     src: '/hero/cards/card-career-system.jpg',
     title: '职途星',
     eyebrow: '人岗匹配系统',
     type: 'project',
     visual: 'career',
+  },
+  {
+    src: '/hero/cards/life-climbing-02.jpg',
+    title: 'Climbing practice',
+    type: 'life',
   },
   {
     src: '/hero/cards/card-github-project-publisher.png',
@@ -132,6 +142,11 @@ const heroCards = [
     visual: 'app',
   },
   {
+    src: '/hero/cards/life-portrait.jpg',
+    title: 'Portrait',
+    type: 'life',
+  },
+  {
     src: '/hero/hero-award-boom.jpg',
     title: '浙江省大学生多媒体设计竞赛',
     eyebrow: '省级二等奖',
@@ -142,6 +157,11 @@ const heroCards = [
     title: '中国大学生服务外包创新创业大赛',
     eyebrow: '东部赛区三等奖',
     type: 'certificate',
+  },
+  {
+    src: '/hero/cards/life-climbing-01.jpg',
+    title: 'Climbing route',
+    type: 'life',
   },
   {
     src: '/hero/cards/card-fps-project-architect.png',
@@ -155,6 +175,11 @@ const heroCards = [
     eyebrow: '工程实践',
     type: 'project',
     visual: 'game',
+  },
+  {
+    src: '/hero/cards/life-driving.jpg',
+    title: 'Driving',
+    type: 'life',
   },
 ]
 
@@ -281,8 +306,8 @@ function HeroShowreel() {
             {heroCards.map((item) => (
               <BorderGlow
                 className="showreel-glow"
-                glowColor={item.type === 'certificate' ? '84 100 66' : '188 94 68'}
-                glowIntensity={item.type === 'certificate' ? 0.9 : 0.72}
+                glowColor={item.type === 'certificate' ? '84 100 66' : item.type === 'life' ? '92 100 72' : '188 94 68'}
+                glowIntensity={item.type === 'certificate' ? 0.9 : item.type === 'life' ? 0.58 : 0.72}
                 key={`${item.title}-${setIndex}`}
               >
                 <article className={`showreel-card is-${item.type}`}>
@@ -291,10 +316,12 @@ function HeroShowreel() {
                   ) : (
                     <ProjectCardVisual type={item.visual} />
                   )}
-                  <div className="showreel-card-copy">
-                    <span>{item.eyebrow}</span>
-                    <strong>{item.title}</strong>
-                  </div>
+                  {item.type !== 'life' && (
+                    <div className="showreel-card-copy">
+                      <span>{item.eyebrow}</span>
+                      <strong>{item.title}</strong>
+                    </div>
+                  )}
                 </article>
               </BorderGlow>
             ))}
