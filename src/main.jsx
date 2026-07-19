@@ -53,6 +53,8 @@ function App() {
 }
 
 function Hero() {
+  const [isHeroCopyVisible, setIsHeroCopyVisible] = useState(false)
+
   return (
     <section className="hero portfolio-hero" id="top">
       <HeroBackground />
@@ -108,10 +110,13 @@ function Hero() {
               ease="power3.out"
               from={{ opacity: 0, y: 62, rotateX: -18 }}
               to={{ opacity: 1, y: 0, rotateX: 0 }}
+              onLetterAnimationComplete={() => setIsHeroCopyVisible(true)}
             />
           </h1>
-          <p className="hero-subtitle">{profile.subtitle}</p>
-          <p className="hero-note">{profile.intro}</p>
+          <div className={`hero-copy ${isHeroCopyVisible ? 'is-copy-visible' : ''}`}>
+            <p className="hero-subtitle">{profile.subtitle}</p>
+            <p className="hero-note">{profile.intro}</p>
+          </div>
         </div>
 
         <HeroShowreel />
