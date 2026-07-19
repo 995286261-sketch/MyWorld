@@ -15,6 +15,7 @@ import {
   Sparkles,
   Workflow,
 } from 'lucide-react'
+import SplitText from './components/SplitText'
 import './styles.css'
 
 const profile = {
@@ -135,6 +136,9 @@ const heroCards = [
   },
 ]
 
+const SHOWREEL_SET_COUNT = 6
+const showreelSets = Array.from({ length: SHOWREEL_SET_COUNT }, (_, index) => index)
+
 function App() {
   return (
     <main>
@@ -186,8 +190,25 @@ function Hero() {
       <div className="cinematic-hero-inner">
         <div className="hero-title-block">
           <h1>
-            <span className="name-line">LI JINGHANG</span>
-            <span>PORTFOLIO</span>
+            <SplitText
+              tag="span"
+              text="LI JINGHANG"
+              className="name-line"
+              delay={55}
+              duration={0.85}
+              ease="power3.out"
+              from={{ opacity: 0, y: 58, rotateX: -18 }}
+              to={{ opacity: 1, y: 0, rotateX: 0 }}
+            />
+            <SplitText
+              tag="span"
+              text="MY WORLD"
+              delay={65}
+              duration={0.9}
+              ease="power3.out"
+              from={{ opacity: 0, y: 62, rotateX: -18 }}
+              to={{ opacity: 1, y: 0, rotateX: 0 }}
+            />
           </h1>
           <p className="hero-subtitle">{profile.subtitle}</p>
           <p className="hero-note">{profile.intro}</p>
@@ -201,18 +222,18 @@ function Hero() {
 
 function HeroShowreel() {
   const [isDragging, setIsDragging] = useState(false)
-  const [dragOffset, setDragOffset] = useState(0)
-  const dragStart = useRef({ x: 0 })
+  const [trackOffset, setTrackOffset] = useState(0)
+  const dragStart = useRef({ x: 0, offset: 0 })
 
   const startDrag = (event) => {
     setIsDragging(true)
-    dragStart.current = { x: event.clientX }
+    dragStart.current = { x: event.clientX, offset: trackOffset }
     event.currentTarget.setPointerCapture(event.pointerId)
   }
 
   const moveDrag = (event) => {
     if (!isDragging) return
-    setDragOffset(event.clientX - dragStart.current.x)
+    setTrackOffset(dragStart.current.offset + event.clientX - dragStart.current.x)
   }
 
   const endDrag = (event) => {
@@ -220,13 +241,12 @@ function HeroShowreel() {
       event.currentTarget.releasePointerCapture(event.pointerId)
     }
     setIsDragging(false)
-    setDragOffset(0)
   }
 
   return (
     <div
       className={`hero-showreel ${isDragging ? 'is-dragging' : ''}`}
-      style={{ '--drag-offset': `${dragOffset}px` }}
+      style={{ '--drag-offset': `${trackOffset}px` }}
       onPointerDown={startDrag}
       onPointerMove={moveDrag}
       onPointerUp={endDrag}
@@ -234,8 +254,8 @@ function HeroShowreel() {
       aria-label="作品与证书循环展示"
     >
       <div className="showreel-track">
-        {[0, 1].map((setIndex) => (
-          <div className="showreel-set" aria-hidden={setIndex === 1} key={setIndex}>
+        {showreelSets.map((setIndex) => (
+          <div className="showreel-set" aria-hidden={setIndex > 0} key={setIndex}>
             {heroCards.map((item) => (
               <article className={`showreel-card is-${item.type}`} key={`${item.title}-${setIndex}`}>
                 {item.src ? (
