@@ -1067,15 +1067,16 @@ main {
 
 .about {
   background:
-    linear-gradient(135deg, rgba(7, 11, 16, 0.96), rgba(13, 20, 27, 0.94)),
+    linear-gradient(135deg, rgba(7, 11, 16, 0.9), rgba(13, 20, 27, 0.88)),
     #090d12;
 }
 
 .about-ether {
-  z-index: 0;
-  opacity: 0.82;
+  z-index: 1;
+  opacity: 1;
+  filter: saturate(1.18) brightness(1.16);
   mix-blend-mode: screen;
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.72), #000 36%, rgba(0, 0, 0, 0.62));
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.88), #000 30%, rgba(0, 0, 0, 0.74));
 }
 
 .about::after {
@@ -1085,9 +1086,9 @@ main {
   z-index: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(8, 12, 17, 0.72), rgba(8, 12, 17, 0.2) 45%, rgba(8, 12, 17, 0.58)),
-    linear-gradient(180deg, rgba(8, 12, 17, 0.72), rgba(8, 12, 17, 0.2) 34%, rgba(8, 12, 17, 0.84)),
-    radial-gradient(circle at 22% 56%, rgba(202, 255, 85, 0.08), transparent 30%);
+    linear-gradient(90deg, rgba(8, 12, 17, 0.56), rgba(8, 12, 17, 0.08) 46%, rgba(8, 12, 17, 0.42)),
+    linear-gradient(180deg, rgba(8, 12, 17, 0.5), rgba(8, 12, 17, 0.08) 34%, rgba(8, 12, 17, 0.68)),
+    radial-gradient(circle at 22% 56%, rgba(202, 255, 85, 0.13), transparent 30%);
 }
 
 .section-inner {

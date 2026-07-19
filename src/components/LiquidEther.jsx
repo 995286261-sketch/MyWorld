@@ -39,7 +39,7 @@ const fragmentShader = `
     vec3 color = mix(uColorA, uColorB, ribbon);
     color = mix(color, uColorC, depth * 0.26 + pointer * 0.22);
 
-    float alpha = (ribbon * 0.22 + pointer * 0.18 + depth * 0.08);
+    float alpha = (ribbon * 0.34 + pointer * 0.22 + depth * 0.12);
     gl_FragColor = vec4(color, alpha);
   }
 `
