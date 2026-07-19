@@ -1,4 +1,4 @@
-﻿@echo off
+@echo off
 chcp 65001 >nul
 title MyWorld Portfolio Preview
 cd /d "%~dp0"
@@ -10,10 +10,22 @@ echo ==========================================
 echo.
 echo Checking local environment...
 
-where pnpm >nul 2>nul
-if errorlevel 1 (
+set "RUNNER="
+
+where pnpm.cmd >nul 2>nul
+if not errorlevel 1 (
+  set "RUNNER=pnpm.cmd exec vite --host 127.0.0.1 --port 5173 --strictPort"
+) else (
+  where npx.cmd >nul 2>nul
+  if not errorlevel 1 (
+    set "RUNNER=npx.cmd vite --host 127.0.0.1 --port 5173 --strictPort"
+  )
+)
+
+if "%RUNNER%"=="" (
   echo.
-  echo pnpm was not found. Please install dependencies first, or ask Codex to help set it up.
+  echo Node.js command tools were not found.
+  echo Please install Node.js, then double-click this launcher again.
   echo.
   pause
   exit /b 1
@@ -36,7 +48,7 @@ echo http://127.0.0.1:5173/
 echo.
 
 start "" "http://127.0.0.1:5173/?from=launcher"
-pnpm exec vite --host 127.0.0.1 --port 5173 --strictPort
+%RUNNER%
 
 echo.
 echo Preview server stopped.
