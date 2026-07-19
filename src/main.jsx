@@ -14,6 +14,7 @@ import {
   Phone,
   Sparkles,
   Workflow,
+  X,
 } from 'lucide-react'
 import BorderGlow from './components/BorderGlow'
 import SplitText from './components/SplitText'
@@ -164,17 +165,24 @@ function HeroBackground() {
 function HeroShowreel() {
   const [isDragging, setIsDragging] = useState(false)
   const [trackOffset, setTrackOffset] = useState(0)
+  const [previewCard, setPreviewCard] = useState(null)
   const dragStart = useRef({ x: 0, offset: 0 })
+  const hasDragged = useRef(false)
 
   const startDrag = (event) => {
     setIsDragging(true)
     dragStart.current = { x: event.clientX, offset: trackOffset }
+    hasDragged.current = false
     event.currentTarget.setPointerCapture(event.pointerId)
   }
 
   const moveDrag = (event) => {
     if (!isDragging) return
-    setTrackOffset(dragStart.current.offset + event.clientX - dragStart.current.x)
+    const distance = event.clientX - dragStart.current.x
+    if (Math.abs(distance) > 6) {
+      hasDragged.current = true
+    }
+    setTrackOffset(dragStart.current.offset + distance)
   }
 
   const endDrag = (event) => {
@@ -184,45 +192,100 @@ function HeroShowreel() {
     setIsDragging(false)
   }
 
+  const openPreview = (item) => {
+    if (hasDragged.current) return
+    setPreviewCard(item)
+  }
+
   return (
-    <div
-      className={`hero-showreel ${isDragging ? 'is-dragging' : ''}`}
-      style={{ '--drag-offset': `${trackOffset}px` }}
-      onPointerDown={startDrag}
-      onPointerMove={moveDrag}
-      onPointerUp={endDrag}
-      onPointerCancel={endDrag}
-      aria-label="作品与证书循环展示"
-    >
-      <div className="showreel-track">
-        <div className="showreel-marquee">
-          {showreelSets.map((setIndex) => (
-            <div className="showreel-set" aria-hidden={setIndex > 0} key={setIndex}>
-              {heroCards.map((item) => (
-                <BorderGlow
-                  className="showreel-glow"
-                  glowColor={item.type === 'certificate' ? '84 100 66' : item.type === 'life' ? '92 100 72' : '188 94 68'}
-                  glowIntensity={item.type === 'certificate' ? 0.9 : item.type === 'life' ? 0.58 : 0.72}
-                  key={`${item.title}-${setIndex}`}
-                >
-                  <article className={`showreel-card is-${item.type}`}>
-                    {item.src ? (
-                      <img src={item.src} alt={item.title} draggable="false" />
-                    ) : (
-                      <ProjectCardVisual type={item.visual} />
-                    )}
-                    {item.type !== 'life' && (
-                      <div className="showreel-card-copy">
-                        <span>{item.eyebrow}</span>
-                        <strong>{item.title}</strong>
-                      </div>
-                    )}
-                  </article>
-                </BorderGlow>
-              ))}
-            </div>
-          ))}
+    <>
+      <div
+        className={`hero-showreel ${isDragging ? 'is-dragging' : ''}`}
+        style={{ '--drag-offset': `${trackOffset}px` }}
+        onPointerDown={startDrag}
+        onPointerMove={moveDrag}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        aria-label="作品与证书循环展示"
+      >
+        <div className="showreel-track">
+          <div className="showreel-marquee">
+            {showreelSets.map((setIndex) => (
+              <div className="showreel-set" aria-hidden={setIndex > 0} key={setIndex}>
+                {heroCards.map((item) => (
+                  <BorderGlow
+                    className="showreel-glow"
+                    glowColor={
+                      item.type === 'certificate' ? '84 100 66' : item.type === 'life' ? '92 100 72' : '188 94 68'
+                    }
+                    glowIntensity={item.type === 'certificate' ? 0.9 : item.type === 'life' ? 0.58 : 0.72}
+                    key={`${item.title}-${setIndex}`}
+                  >
+                    <button
+                      className={`showreel-card is-${item.type}`}
+                      type="button"
+                      onClick={() => openPreview(item)}
+                      aria-label={`查看 ${item.title}`}
+                      tabIndex={setIndex === 0 ? 0 : -1}
+                    >
+                      {item.src ? (
+                        <img src={item.src} alt={item.title} draggable="false" />
+                      ) : (
+                        <ProjectCardVisual type={item.visual} />
+                      )}
+                      {item.type !== 'life' && (
+                        <div className="showreel-card-copy">
+                          <span>{item.eyebrow}</span>
+                          <strong>{item.title}</strong>
+                        </div>
+                      )}
+                    </button>
+                  </BorderGlow>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
+      </div>
+      <CardPreviewModal item={previewCard} onClose={() => setPreviewCard(null)} />
+    </>
+  )
+}
+
+function CardPreviewModal({ item, onClose }) {
+  useEffect(() => {
+    if (!item) return undefined
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose()
+    }
+
+    document.body.classList.add('has-card-preview')
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.classList.remove('has-card-preview')
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [item, onClose])
+
+  if (!item) return null
+
+  return (
+    <div className="card-preview" role="dialog" aria-modal="true" aria-label={`${item.title} 大图预览`} onClick={onClose}>
+      <div className={`card-preview-panel is-${item.type}`} onClick={(event) => event.stopPropagation()}>
+        <button className="card-preview-close" type="button" onClick={onClose} aria-label="关闭预览">
+          <X size={22} />
+        </button>
+        <div className="card-preview-media">
+          {item.src ? <img src={item.src} alt={item.title} /> : <ProjectCardVisual type={item.visual} />}
+        </div>
+        {item.type !== 'life' && (
+          <div className="card-preview-copy">
+            <span>{item.eyebrow}</span>
+            <strong>{item.title}</strong>
+          </div>
+        )}
       </div>
     </div>
   )
