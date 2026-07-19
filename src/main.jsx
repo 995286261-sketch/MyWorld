@@ -40,6 +40,7 @@ const strengthIcons = {
 }
 
 const showreelSets = Array.from({ length: SHOWREEL_SET_COUNT }, (_, index) => index)
+const sectionIds = ['top', ...navItems.map(([, href]) => href.replace('#', ''))]
 
 function useStartAtTop() {
   useEffect(() => {
@@ -55,6 +56,7 @@ function App() {
 
   return (
     <main>
+      <Navigation />
       <Hero />
       <About />
       <Projects />
@@ -64,42 +66,80 @@ function App() {
   )
 }
 
+function useActiveSection() {
+  const [activeSection, setActiveSection] = useState('top')
+
+  useEffect(() => {
+    const updateActiveSection = () => {
+      const viewportLine = window.scrollY + window.innerHeight * 0.38
+      const current = sectionIds.reduce((active, id) => {
+        const section = document.getElementById(id)
+        if (!section) return active
+        return section.offsetTop <= viewportLine ? id : active
+      }, 'top')
+      setActiveSection(current)
+    }
+
+    updateActiveSection()
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('resize', updateActiveSection)
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+    }
+  }, [])
+
+  return activeSection
+}
+
+function Navigation() {
+  const activeSection = useActiveSection()
+
+  return (
+    <nav className="nav hero-nav">
+      <a className="profile-chip" href="#top">
+        <span className="avatar-mark">
+          <img src="/hero/profile-headshot.jpg" alt={`${profile.name} 证件照`} />
+        </span>
+        <span className="profile-copy">
+          <strong>{profile.name}</strong>
+          <small>Available for AI Product Internship</small>
+        </span>
+      </a>
+
+      <div className="nav-links">
+        {navItems.map(([label, href]) => {
+          const sectionId = href.replace('#', '')
+          const isActive = activeSection === sectionId
+
+          return (
+            <a className={isActive ? 'is-active' : ''} href={href} key={label} aria-current={isActive ? 'page' : undefined}>
+              <span>{label}</span>
+            </a>
+          )
+        })}
+      </div>
+
+      <div className="nav-actions">
+        <a className="icon-action" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+          <Github size={19} />
+        </a>
+        <a className={`nav-contact ${activeSection === 'contact' ? 'is-active' : ''}`} href="#contact">
+          <MessageSquareText size={18} />
+          联系我
+        </a>
+      </div>
+    </nav>
+  )
+}
+
 function Hero() {
   const [isHeroCopyVisible, setIsHeroCopyVisible] = useState(false)
 
   return (
     <section className="hero portfolio-hero" id="top">
       <HeroBackground />
-
-        <nav className="nav hero-nav">
-          <a className="profile-chip" href="#about">
-            <span className="avatar-mark">
-              <img src="/hero/profile-headshot.jpg" alt={`${profile.name} 证件照`} />
-            </span>
-            <span className="profile-copy">
-              <strong>{profile.name}</strong>
-              <small>Available for AI Product Internship</small>
-          </span>
-        </a>
-
-        <div className="nav-links">
-          {navItems.map(([label, href]) => (
-            <a href={href} key={label}>
-              {label}
-            </a>
-          ))}
-        </div>
-
-        <div className="nav-actions">
-          <a className="icon-action" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-            <Github size={19} />
-          </a>
-          <a className="nav-contact" href="#contact">
-            <MessageSquareText size={18} />
-            联系我
-          </a>
-        </div>
-      </nav>
 
       <div className="cinematic-hero-inner">
         <div className="hero-title-block">
