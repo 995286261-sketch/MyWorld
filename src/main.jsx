@@ -41,7 +41,18 @@ const strengthIcons = {
 
 const showreelSets = Array.from({ length: SHOWREEL_SET_COUNT }, (_, index) => index)
 
+function useStartAtTop() {
+  useEffect(() => {
+    if (window.location.hash) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+    }
+    window.scrollTo(0, 0)
+  }, [])
+}
+
 function App() {
+  useStartAtTop()
+
   return (
     <main>
       <Hero />
