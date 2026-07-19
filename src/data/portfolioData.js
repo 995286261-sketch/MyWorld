@@ -31,12 +31,12 @@ export const aboutProfile = {
 
 export const projects = [
   {
-    name: 'InternshipAgent',
-    tag: 'Agent工作流 / AI求职工具',
+    name: 'Boom音跃App',
+    tag: '内容社区 / AI音乐陪练',
     summary:
-      '把真实实习投递流程拆成可复用的 Agent 工作流，支持 JD 解析、截图 OCR、简历解析、岗位评分、经历匹配、开场白生成和面试追问。',
-    points: ['多节点流程拆分', '规则引擎 + DeepSeek', 'Web MVP 可运行'],
-    link: 'https://github.com/995286261-sketch/job-demo',
+      '参与内容社区类 App 从 0 到 1 设计，对接火山引擎 API 并基于工作流整合智能答疑机器人，用 SQL 支撑内容与互动指标分析。',
+    points: ['PRD与用户场景', '火山引擎工作流', '省级二等奖'],
+    link: 'https://github.com/995286261-sketch',
   },
   {
     name: '职途星 / job-system',
@@ -47,20 +47,20 @@ export const projects = [
     link: 'https://github.com/995286261-sketch/job-system',
   },
   {
-    name: 'Boom音跃App',
-    tag: '内容社区 / 智能答疑机器人',
+    name: 'FPS Codex Game',
+    tag: '工程实践 / 交互原型',
     summary:
-      '参与内容社区类 App 从 0 到 1 设计，对接火山引擎 API 并基于工作流整合智能答疑机器人，用 SQL 支撑内容与互动指标分析。',
-    points: ['PRD与用户场景', '火山引擎工作流', '省级二等奖'],
-    link: 'https://github.com/995286261-sketch',
+      '围绕浏览器 3D 射击游戏原型沉淀模块化工程结构，关注输入、武器、目标、状态和验证流程，体现从想法到可运行体验的推进能力。',
+    points: ['模块化结构', '交互与状态管理', '可运行原型'],
+    link: 'https://github.com/995286261-sketch/fps-project-architect',
   },
   {
-    name: 'AI Skill 工作流资产',
-    tag: 'Prompt工程 / 多模型协作',
+    name: 'InternshipAgent',
+    tag: '投递简历Agent / 附加Skill资产',
     summary:
-      '沉淀 fps-project-architect、github-project-publisher 等流程类 Skill，并使用 CC Switch 与中转 API 配置多模型调用。',
-    points: ['Prompt约束', '执行检查清单', '多模型调用实践'],
-    link: 'https://github.com/995286261-sketch/fps-project-architect',
+      '把真实实习投递流程拆成可复用的 Agent 工作流，支持 JD 解析、截图 OCR、简历解析、岗位评分、经历匹配、开场白生成，并沉淀可复用的 Prompt / Skill 工作流。',
+    points: ['JD解析与岗位评分', '简历匹配与话术生成', 'Prompt/Skill沉淀'],
+    link: 'https://github.com/995286261-sketch/job-demo',
   },
 ]
 
