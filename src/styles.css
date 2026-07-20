@@ -1420,13 +1420,6 @@ main {
   max-width: 980px;
 }
 
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.project-card,
 .strength-card {
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.13);
@@ -1437,33 +1430,6 @@ main {
   backdrop-filter: blur(22px) saturate(1.12);
 }
 
-.project-card {
-  min-height: 430px;
-  padding: 34px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition:
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 240ms ease,
-    box-shadow 240ms ease,
-    background-color 240ms ease;
-}
-
-.project-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(202, 255, 85, 0.32);
-  box-shadow: 0 30px 86px rgba(0, 0, 0, 0.34), 0 0 38px rgba(202, 255, 85, 0.08);
-}
-
-.project-tag {
-  display: inline-block;
-  color: #2f8f93;
-  font-weight: 760;
-  margin-bottom: 22px;
-}
-
-.project-card h3,
 .strength-card h3 {
   margin: 0;
   color: #ffffff;
@@ -1471,58 +1437,10 @@ main {
   letter-spacing: 0;
 }
 
-.project-card p,
 .strength-card p {
   color: rgba(255, 255, 255, 0.66);
   line-height: 1.78;
   font-size: 17px;
-}
-
-.project-bottom {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 22px;
-}
-
-.project-bottom ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.project-bottom li {
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: rgba(255, 255, 255, 0.72);
-  border-radius: 999px;
-  padding: 8px 12px;
-  font-size: 14px;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.project-bottom a {
-  width: 52px;
-  height: 52px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.project-bottom a:hover {
-  background: #caff55;
-  color: #101820;
-  box-shadow: 0 18px 36px rgba(202, 255, 85, 0.28), 0 16px 34px rgba(25, 35, 45, 0.15);
-}
-
-.project-bottom a:hover svg {
-  transform: translate(3px, -3px);
 }
 
 .strength-grid {
@@ -1724,7 +1642,6 @@ main {
 
   .about-grid,
   .section-heading,
-  .project-grid,
   .strength-grid {
     grid-template-columns: 1fr;
   }
@@ -1855,13 +1772,7 @@ main {
     grid-template-columns: 1fr;
   }
 
-  .project-card,
   .strength-card {
     padding: 24px;
-  }
-
-  .project-bottom {
-    align-items: flex-start;
-    flex-direction: column;
   }
 }

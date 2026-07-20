@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  ArrowUpRight,
   BrainCircuit,
   BriefcaseBusiness,
   Code2,
@@ -16,6 +15,7 @@ import {
   Workflow,
   X,
 } from 'lucide-react'
+import ChromaGrid from './components/ChromaGrid'
 import ElectricBorder from './components/ElectricBorder'
 import LiquidEther from './components/LiquidEther'
 import SideRays from './components/SideRays'
@@ -38,6 +38,29 @@ const strengthIcons = {
   file: FileText,
   database: Database,
 }
+
+const projectVisuals = [
+  {
+    image: '/hero/cards/card-boom-app.jpg',
+    borderColor: '#caff55',
+    gradient: 'linear-gradient(145deg, rgba(202, 255, 85, 0.24), rgba(18, 25, 34, 0.92) 46%, #090d12)',
+  },
+  {
+    image: '/hero/cards/card-career-system.jpg',
+    borderColor: '#1fa2b6',
+    gradient: 'linear-gradient(145deg, rgba(31, 162, 182, 0.28), rgba(18, 25, 34, 0.92) 46%, #090d12)',
+  },
+  {
+    image: '/hero/cards/card-fps-project-architect.png',
+    borderColor: '#8fb7ff',
+    gradient: 'linear-gradient(145deg, rgba(143, 183, 255, 0.26), rgba(18, 25, 34, 0.92) 46%, #090d12)',
+  },
+  {
+    image: '/hero/cards/card-internship-agent.png',
+    borderColor: '#caff55',
+    gradient: 'linear-gradient(145deg, rgba(202, 255, 85, 0.2), rgba(31, 162, 182, 0.14) 34%, #090d12)',
+  },
+]
 
 const showreelSets = [0, 1, 2]
 const sectionIds = ['top', ...navItems.map(([, href]) => href.replace('#', ''))]
@@ -104,7 +127,7 @@ function Navigation() {
     <nav className="nav hero-nav">
       <a className="profile-chip" href="#top">
         <span className="avatar-mark">
-          <img src="/hero/profile-headshot.jpg" alt={`${profile.name} 证件照`} />
+          <img src="/hero/profile-headshot.jpg" alt={profile.name + ' headshot'} />
         </span>
         <span className="profile-copy">
           <strong>{profile.name}</strong>
@@ -129,9 +152,9 @@ function Navigation() {
         <a className="icon-action" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
           <Github size={19} />
         </a>
-        <a className={`nav-contact ${activeSection === 'contact' ? 'is-active' : ''}`} href="#contact">
+        <a className={'nav-contact' + (activeSection === 'contact' ? ' is-active' : '')} href="#contact">
           <MessageSquareText size={18} />
-          联系我
+          &#32852;&#31995;&#25105;
         </a>
       </div>
     </nav>
@@ -366,12 +389,12 @@ function HeroShowreel() {
     <>
       <div
         ref={showreelRef}
-        className={`hero-showreel ${isDragging ? 'is-dragging' : ''} ${isVisible ? 'is-visible' : ''}`}
+        className={'hero-showreel' + (isDragging ? ' is-dragging' : '') + (isVisible ? ' is-visible' : '')}
         onPointerDown={startDrag}
         onPointerMove={moveDrag}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        aria-label="作品与证书循环展示"
+        aria-label="Portfolio carousel"
       >
         <div className="showreel-track">
           <div className="showreel-marquee">
@@ -383,10 +406,10 @@ function HeroShowreel() {
                     key={`${item.title}-${setIndex}`}
                   >
                     <button
-                      className={`showreel-card is-${item.type}`}
+                      className={'showreel-card is-' + item.type}
                       type="button"
                       onClick={() => openPreview(item)}
-                      aria-label={`查看 ${item.title}`}
+                      aria-label={'View ' + item.title}
                       tabIndex={setIndex === 0 ? 0 : -1}
                     >
                       {item.src ? (
@@ -433,9 +456,9 @@ function CardPreviewModal({ item, onClose }) {
   if (!item) return null
 
   return (
-    <div className="card-preview" role="dialog" aria-modal="true" aria-label={`${item.title} 大图预览`} onClick={onClose}>
+    <div className="card-preview" role="dialog" aria-modal="true" aria-label={item.title + ' preview'} onClick={onClose}>
       <div className={`card-preview-panel is-${item.type}`} onClick={(event) => event.stopPropagation()}>
-        <button className="card-preview-close" type="button" onClick={onClose} aria-label="关闭预览">
+        <button className="card-preview-close" type="button" onClick={onClose} aria-label="Close preview">
           <X size={22} />
         </button>
         <div className="card-preview-media">
@@ -524,15 +547,15 @@ function About() {
       <div className="section-inner about-grid">
         <div className="portrait-panel about-cursor-target">
           <div className="portrait">
-            <img src="/hero/profile-headshot.jpg" alt={`${profile.name} 证件照`} />
+            <img src="/hero/profile-headshot.jpg" alt={profile.name + ' headshot'} />
             <div className="portrait-caption">
               <span>{profile.name}</span>
-              <small>Software Engineering · 2027</small>
+              <small>Software Engineering &#183; 2027</small>
             </div>
           </div>
           <div className="contact-list">
             <span>
-              <MapPin size={16} /> 上海
+              <MapPin size={16} /> &#19978;&#28023;
             </span>
             <span>
               <Phone size={16} /> {profile.phone}
@@ -552,7 +575,7 @@ function About() {
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <div className="about-tags" aria-label="求职关键词">
+          <div className="about-tags" aria-label="Career keywords">
             {aboutProfile.tags.map((tag) => (
               <span className="about-cursor-target" key={tag}>
                 {tag}
@@ -574,6 +597,15 @@ function About() {
 }
 
 function Projects() {
+  const chromaItems = projects.map((project, index) => ({
+    title: project.name,
+    subtitle: project.tag,
+    description: project.summary,
+    points: project.points,
+    url: project.link,
+    ...(projectVisuals[index] || projectVisuals[0]),
+  }))
+
   return (
     <section className="section projects" id="projects">
       <SideRays
@@ -592,31 +624,11 @@ function Projects() {
       />
       <div className="section-inner">
         <div className="section-heading">
-          <p className="section-kicker">精选项目</p>
-          <h2>给面试官看的，不只是仓库链接。</h2>
-          <p>每个项目都对应一个真实场景：怎么拆问题、怎么落地、怎么复盘。</p>
+          <p className="section-kicker">&#31934;&#36873;&#39033;&#30446;</p>
+          <h2>&#32473;&#38754;&#35797;&#23448;&#30475;&#30340;&#65292;&#19981;&#21482;&#26159;&#20179;&#24211;&#38142;&#25509;&#12290;</h2>
+          <p>&#27599;&#20010;&#39033;&#30446;&#37117;&#23545;&#24212;&#19968;&#20010;&#30495;&#23454;&#22330;&#26223;&#65306;&#24590;&#20040;&#25286;&#38382;&#39064;&#12289;&#24590;&#20040;&#33853;&#22320;&#12289;&#24590;&#20040;&#22797;&#30424;&#12290;</p>
         </div>
-        <div className="project-grid">
-          {projects.map((project) => (
-            <article className="project-card" key={project.name}>
-              <div>
-                <span className="project-tag">{project.tag}</span>
-                <h3>{project.name}</h3>
-                <p>{project.summary}</p>
-              </div>
-              <div className="project-bottom">
-                <ul>
-                  {project.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-                <a href={project.link} target="_blank" rel="noreferrer" aria-label={`${project.name} 项目链接`}>
-                  <ArrowUpRight size={22} />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ChromaGrid items={chromaItems} />
       </div>
     </section>
   )
@@ -627,8 +639,8 @@ function Strengths() {
     <section className="section strengths" id="strengths">
       <div className="section-inner">
         <div className="section-heading compact">
-          <p className="section-kicker">个人优势</p>
-          <h2>适合 AI 应用落地型岗位的能力组合。</h2>
+          <p className="section-kicker">&#26680;&#24515;&#20248;&#21183;</p>
+          <h2>&#25105;&#33021;&#25226; AI &#24037;&#20855;&#12289;&#20135;&#21697;&#24605;&#32500;&#21644;&#24037;&#31243;&#33853;&#22320;&#20018;&#22312;&#19968;&#36215;&#12290;</h2>
         </div>
         <div className="strength-grid">
           {strengths.map(({ icon, title, text }) => {
@@ -663,12 +675,14 @@ function Strengths() {
 function Contact() {
   return (
     <section className="contact-section" id="contact">
-      <div className="contact-inner">
-        <p className="section-kicker">联系与投递</p>
-        <h2>期待一份能真正进入业务、持续学习和产出的实习。</h2>
+      <div className="section-inner contact-inner">
+        <p className="section-kicker">&#32852;&#31995;&#25105;</p>
+        <h2>&#22914;&#26524;&#20320;&#22312;&#25214;&#19968;&#20010;&#33021;&#25226;&#24819;&#27861;&#25512;&#21040;&#21487;&#28436;&#31034;&#21407;&#22411;&#30340; AI &#20135;&#21697;&#23454;&#20064;&#29983;&#65292;&#25105;&#20204;&#21487;&#20197;&#32842;&#32842;&#12290;</h2>
         <p>
-          可每周 5 天、连续 6 个月实习，可尽快到岗。欢迎围绕 AI 产品、Agent 工作流、产品运营、
-          AI 应用落地或 Java/后端辅助开发方向沟通。
+          &#25105;&#26356;&#36866;&#21512;&#21442;&#19982;&#38656;&#27714;&#25286;&#35299;&#12289;Agent &#24037;&#20316;&#27969;&#12289;&#20135;&#21697;&#21407;&#22411;&#12289;&#39033;&#30446;&#23637;&#31034;&#21644;&#36816;&#33829;&#33853;&#22320;&#30340;&#22242;&#38431;&#12290;
+        </p>
+        <p>
+          &#25105;&#20250;&#24102;&#30528;&#24037;&#31243;&#32972;&#26223;&#21435;&#29702;&#35299;&#19994;&#21153;&#22330;&#26223;&#65292;&#20063;&#20250;&#25226;&#27599;&#19968;&#27425;&#23454;&#36341;&#27785;&#28196;&#25104;&#21487;&#22797;&#29992;&#30340;&#26041;&#27861;&#12289;&#32032;&#26448;&#21644;&#27969;&#31243;&#12290;
         </p>
         <div className="contact-actions">
           <a href={`mailto:${profile.email}`}>
@@ -681,7 +695,7 @@ function Contact() {
           </a>
           <a href={profile.github} target="_blank" rel="noreferrer">
             <Github size={20} />
-            GitHub 主页
+            GitHub
           </a>
         </div>
         <div className="footer-line">
@@ -693,5 +707,4 @@ function Contact() {
     </section>
   )
 }
-
 createRoot(document.getElementById('root')).render(<App />)
