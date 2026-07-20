@@ -79,7 +79,7 @@ function ChromaGrid({ items, className = '', radius = 360, damping = 0.42, fadeO
             '--card-gradient': item.gradient,
           }}
         >
-          <div className="chroma-img-wrapper" data-motion-image>
+          <div className="chroma-img-wrapper">
             <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
           </div>
           <footer className="chroma-info">

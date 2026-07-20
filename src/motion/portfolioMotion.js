@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -8,36 +8,50 @@ function qs(root, selector) {
   return Array.from(root.querySelectorAll(selector))
 }
 
-function revealHeading(section) {
+const titleHidden = {
+  yPercent: 135,
+  scaleY: 0.78,
+  skewY: 4,
+  opacity: 0,
+  clipPath: 'inset(0% 0% 100% 0%)',
+}
+
+const titleVisible = {
+  yPercent: 0,
+  scaleY: 1,
+  skewY: 0,
+  opacity: 1,
+  clipPath: 'inset(0% 0% 0% 0%)',
+}
+
+function buildSectionTimeline(section) {
   const kicker = section.querySelector('[data-motion-kicker]')
   const title = section.querySelector('[data-motion-title]')
   const copy = qs(section, '[data-motion-copy]')
+  const images = qs(section, '[data-motion-image]')
+  const cards = qs(section, '[data-motion-card]')
+
+  gsap.set([kicker, ...copy].filter(Boolean), { y: 36, opacity: 0, filter: 'blur(12px)' })
+  if (title) gsap.set(title, titleHidden)
+  if (images.length) gsap.set(images, { clipPath: 'inset(18% 0% 18% 0%)', y: 72, opacity: 0 })
+  if (cards.length) gsap.set(cards, { y: 84, opacity: 0, scale: 0.94, rotateX: -8, filter: 'blur(14px)' })
 
   const timeline = gsap.timeline({
+    paused: true,
+    defaults: { ease: 'power3.out' },
     scrollTrigger: {
       trigger: section,
-      start: 'top 72%',
-      end: 'bottom 28%',
-      toggleActions: 'play none none reverse',
+      start: 'top 58%',
+      end: 'bottom 32%',
+      toggleActions: 'play none none reset',
     },
   })
 
   if (title) {
-    timeline.fromTo(
+    timeline.to(
       title,
       {
-        yPercent: 125,
-        scaleY: 0.82,
-        skewY: 3,
-        opacity: 0,
-        clipPath: 'inset(0% 0% 100% 0%)',
-      },
-      {
-        yPercent: 0,
-        scaleY: 1,
-        skewY: 0,
-        opacity: 1,
-        clipPath: 'inset(0% 0% 0% 0%)',
+        ...titleVisible,
         duration: 1.18,
         ease: 'expo.out',
       },
@@ -46,38 +60,32 @@ function revealHeading(section) {
   }
 
   if (kicker) {
-    timeline.fromTo(
+    timeline.to(
       kicker,
-      { y: 28, opacity: 0, filter: 'blur(10px)' },
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.76, ease: 'power3.out' },
-      title ? 0.28 : 0,
+      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.72 },
+      title ? 0.2 : 0,
     )
   }
 
   if (copy.length) {
-    timeline.fromTo(
+    timeline.to(
       copy,
-      { y: 34, opacity: 0, filter: 'blur(10px)' },
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.92, stagger: 0.12, ease: 'power3.out' },
-      title ? 0.48 : 0.12,
+      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.88, stagger: 0.1 },
+      title ? 0.5 : 0.12,
     )
   }
-}
 
-function revealCards(section) {
-  qs(section, '[data-motion-card-group]').forEach((group) => {
-    const cards = qs(group, '[data-motion-card]')
-    if (!cards.length) return
+  if (images.length) {
+    timeline.to(
+      images,
+      { clipPath: 'inset(0% 0% 0% 0%)', y: 0, opacity: 1, duration: 1.04, stagger: 0.1, ease: 'expo.out' },
+      title ? 0.62 : 0.16,
+    )
+  }
 
-    gsap.fromTo(
+  if (cards.length) {
+    timeline.to(
       cards,
-      {
-        y: 78,
-        opacity: 0,
-        scale: 0.94,
-        rotateX: -7,
-        filter: 'blur(12px)',
-      },
       {
         y: 0,
         opacity: 1,
@@ -85,60 +93,33 @@ function revealCards(section) {
         rotateX: 0,
         filter: 'blur(0px)',
         duration: 0.96,
-        stagger: 0.11,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: group,
-          start: 'top 82%',
-          toggleActions: 'play none none reverse',
-        },
+        stagger: 0.1,
       },
+      title ? 0.78 : 0.28,
     )
-  })
+  }
 }
 
-function revealImages(section) {
+function addImageParallax(section) {
   qs(section, '[data-motion-image]').forEach((imageWrap) => {
     const image = imageWrap.querySelector('img')
+    if (!image) return
 
     gsap.fromTo(
-      imageWrap,
+      image,
+      { scale: 1.1, yPercent: -4 },
       {
-        clipPath: 'inset(16% 0% 16% 0%)',
-        y: 58,
-        opacity: 0,
-      },
-      {
-        clipPath: 'inset(0% 0% 0% 0%)',
-        y: 0,
-        opacity: 1,
-        duration: 1.12,
-        ease: 'expo.out',
+        scale: 1,
+        yPercent: 4,
+        ease: 'none',
         scrollTrigger: {
           trigger: imageWrap,
-          start: 'top 82%',
-          toggleActions: 'play none none reverse',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.45,
         },
       },
     )
-
-    if (image) {
-      gsap.fromTo(
-        image,
-        { scale: 1.12, yPercent: -4 },
-        {
-          scale: 1,
-          yPercent: 4,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: imageWrap,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.45,
-          },
-        },
-      )
-    }
   })
 }
 
@@ -161,7 +142,7 @@ function openingAnimation() {
 }
 
 export function usePortfolioMotion() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (prefersReducedMotion()) return undefined
 
     gsap.registerPlugin(ScrollTrigger)
@@ -170,10 +151,11 @@ export function usePortfolioMotion() {
       openingAnimation()
 
       qs(document, '[data-motion-section]').forEach((section) => {
-        revealHeading(section)
-        revealCards(section)
-        revealImages(section)
+        buildSectionTimeline(section)
+        addImageParallax(section)
       })
+
+      ScrollTrigger.refresh()
     })
 
     return () => context.revert()
