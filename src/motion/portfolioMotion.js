@@ -57,21 +57,19 @@ function prepareSection(section, gentle) {
     opacity: 0,
     transformOrigin: '50% 100%',
   })
-  gsap.set(content, { y: gentle ? 24 : 52, opacity: 0, filter: gentle ? 'blur(6px)' : 'blur(16px)' })
+  gsap.set(content, { y: gentle ? 24 : 52, opacity: 0 })
   gsap.set(images, {
     y: gentle ? 34 : 86,
     scale: gentle ? 1.02 : 1.08,
     opacity: 0,
     clipPath: gentle ? 'inset(10% 0% 10% 0%)' : 'inset(26% 0% 24% 0%)',
-    filter: gentle ? 'blur(4px)' : 'blur(12px)',
   })
   gsap.set(cards, {
     y: gentle ? 38 : 118,
     x: gentle ? 0 : 18,
     opacity: 0,
     scale: gentle ? 0.98 : 0.88,
-    rotateX: gentle ? -4 : -14,
-    filter: gentle ? 'blur(6px)' : 'blur(18px)',
+    rotateX: gentle ? 0 : -8,
     transformOrigin: '50% 70%',
   })
 
@@ -107,7 +105,6 @@ function buildSectionTimeline(section, gentle = false) {
     timeline.to(kicker, {
       y: 0,
       opacity: 1,
-      filter: 'blur(0px)',
       duration: gentle ? 0.5 : 0.74,
     }, 0.28)
   }
@@ -116,7 +113,6 @@ function buildSectionTimeline(section, gentle = false) {
     timeline.to(copy, {
       y: 0,
       opacity: 1,
-      filter: 'blur(0px)',
       stagger: 0.12,
       duration: gentle ? 0.58 : 0.86,
     }, 0.58)
@@ -128,7 +124,6 @@ function buildSectionTimeline(section, gentle = false) {
       scale: 1,
       opacity: 1,
       clipPath: 'inset(0% 0% 0% 0%)',
-      filter: 'blur(0px)',
       stagger: 0.12,
       duration: gentle ? 0.7 : 1.12,
     }, 0.78)
@@ -141,7 +136,6 @@ function buildSectionTimeline(section, gentle = false) {
       opacity: 1,
       scale: 1,
       rotateX: 0,
-      filter: 'blur(0px)',
       stagger: {
         each: gentle ? 0.07 : 0.12,
         from: 'start',
@@ -204,21 +198,19 @@ function openingAnimation(gentle = false) {
   timeline
     .fromTo(backdrop, {
       scale: gentle ? 1.03 : 1.1,
-      filter: gentle ? 'brightness(0.78) blur(2px)' : 'brightness(0.58) blur(8px)',
+      filter: 'brightness(0.72)',
     }, {
       scale: 1,
-      filter: 'brightness(1) blur(0px)',
+      filter: 'brightness(1)',
       duration: gentle ? 0.9 : 1.8,
     }, 0)
     .fromTo(video, { scale: gentle ? 1.02 : 1.08 }, { scale: 1.01, duration: gentle ? 1.0 : 2.1 }, 0)
     .fromTo(nav, {
       y: gentle ? -18 : -46,
       opacity: 0,
-      filter: gentle ? 'blur(6px)' : 'blur(14px)',
     }, {
       y: 0,
       opacity: 1,
-      filter: 'blur(0px)',
       duration: gentle ? 0.7 : 1.08,
     }, 0.08)
     .fromTo(title, {
@@ -227,25 +219,21 @@ function openingAnimation(gentle = false) {
       scaleX: gentle ? 0.96 : 0.86,
       opacity: 0,
       clipPath: 'inset(0% 100% 0% 0%)',
-      filter: gentle ? 'blur(4px)' : 'blur(10px)',
     }, {
       x: 0,
       y: 0,
       scaleX: 1,
       opacity: 1,
       clipPath: 'inset(0% 0% 0% 0%)',
-      filter: 'blur(0px)',
       duration: gentle ? 0.92 : 1.42,
     }, 0.26)
     .fromTo(showreel, {
       y: gentle ? 44 : 118,
       opacity: 0,
-      filter: gentle ? 'blur(7px)' : 'blur(16px)',
       scale: gentle ? 0.98 : 0.94,
     }, {
       y: 0,
       opacity: 1,
-      filter: 'blur(0px)',
       scale: 1,
       duration: gentle ? 0.8 : 1.14,
     }, 0.96)

@@ -657,6 +657,7 @@ function Strengths() {
                 speed={0.95}
                 chaos={12}
                 borderRadius={8}
+                maxFps={24}
                 key={title}
                 data-motion-card
               >

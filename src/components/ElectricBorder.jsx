@@ -131,6 +131,7 @@ function ElectricBorder({
   speed = 1,
   chaos = 10,
   borderRadius = 8,
+  maxFps = 30,
   ...rest
 }) {
   const canvasRef = useRef(null)
@@ -150,6 +151,8 @@ function ElectricBorder({
     let height = 1
     let dpr = 1
     let start = performance.now()
+    let lastPaint = 0
+    const frameInterval = 1000 / Math.max(1, maxFps)
 
     const resize = () => {
       const rect = container.getBoundingClientRect()
@@ -164,6 +167,11 @@ function ElectricBorder({
     }
 
     const render = (now) => {
+      if (now - lastPaint < frameInterval) {
+        if (isVisible) frame = window.requestAnimationFrame(render)
+        return
+      }
+      lastPaint = now
       const time = ((now - start) / 1000) * speed
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -184,6 +192,7 @@ function ElectricBorder({
         isVisible = entry.isIntersecting
         if (isVisible && !frame) {
           start = performance.now()
+          lastPaint = 0
           frame = window.requestAnimationFrame(render)
         }
         if (!isVisible && frame) {
@@ -203,7 +212,7 @@ function ElectricBorder({
       intersectionObserver.disconnect()
       window.cancelAnimationFrame(frame)
     }
-  }, [accentColor, borderRadius, chaos, color, speed])
+  }, [accentColor, borderRadius, chaos, color, maxFps, speed])
 
   return (
     <div className={`electric-border ${className}`} ref={containerRef} style={{ borderRadius }} {...rest}>
