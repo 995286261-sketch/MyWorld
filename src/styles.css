@@ -476,6 +476,19 @@ main {
   transform-origin: 0 100%;
 }
 
+.motion-title-line {
+  display: inline-block;
+  overflow: hidden;
+  perspective: 900px;
+  vertical-align: top;
+}
+
+.motion-title-char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
