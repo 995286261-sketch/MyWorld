@@ -305,7 +305,7 @@ function HeroBackground() {
           preload="metadata"
           poster="/hero/hero-work.jpg"
         >
-          <source src="/hero/hero-bean.mp4?v=c3e7bcc" type="video/mp4" />
+          <source src="/hero/hero-bean.mp4?v=optimized-20260720" type="video/mp4" />
         </video>
       )}
       <div className="backdrop-noise" />
