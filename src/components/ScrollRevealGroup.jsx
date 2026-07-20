@@ -5,11 +5,11 @@ function ScrollRevealGroup({
   children,
   className = '',
   selector = '.reveal-item',
-  threshold = 0.28,
-  rootMargin = '0px 0px -12% 0px',
-  stagger = 0.1,
-  duration = 0.72,
-  y = 28,
+  threshold = 0.22,
+  rootMargin = '0px 0px -18% 0px',
+  stagger = 0.14,
+  duration = 0.95,
+  y = 42,
 }) {
   const rootRef = useRef(null)
 
@@ -26,23 +26,26 @@ function ScrollRevealGroup({
       return undefined
     }
 
-    gsap.set(targets, { opacity: 0, y, filter: 'blur(10px)' })
+    const hiddenState = { opacity: 0, y, filter: 'blur(14px)' }
+    const visibleState = { opacity: 1, y: 0, filter: 'blur(0px)' }
+
+    gsap.set(targets, hiddenState)
 
     const context = gsap.context(() => {
       const observer = new IntersectionObserver(
         ([entry]) => {
-          if (!entry.isIntersecting) return
+          if (entry.isIntersecting) {
+            gsap.to(targets, {
+              ...visibleState,
+              duration,
+              ease: 'power3.out',
+              stagger,
+              overwrite: true,
+            })
+            return
+          }
 
-          gsap.to(targets, {
-            opacity: 1,
-            y: 0,
-            filter: 'blur(0px)',
-            duration,
-            ease: 'power3.out',
-            stagger,
-            overwrite: true,
-          })
-          observer.disconnect()
+          gsap.set(targets, hiddenState)
         },
         { threshold, rootMargin },
       )
