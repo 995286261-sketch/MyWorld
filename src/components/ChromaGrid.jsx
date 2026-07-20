@@ -63,6 +63,7 @@ function ChromaGrid({ items, className = '', radius = 360, damping = 0.42, fadeO
     <div
       className={`chroma-grid ${className}`}
       ref={rootRef}
+      data-motion-card-group
       style={{ '--r': `${radius}px` }}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
@@ -71,13 +72,14 @@ function ChromaGrid({ items, className = '', radius = 360, damping = 0.42, fadeO
         <article
           className="chroma-card"
           key={item.title}
+          data-motion-card
           onPointerMove={handleCardMove}
           style={{
             '--card-border': item.borderColor,
             '--card-gradient': item.gradient,
           }}
         >
-          <div className="chroma-img-wrapper">
+          <div className="chroma-img-wrapper" data-motion-image>
             <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
           </div>
           <footer className="chroma-info">

@@ -462,6 +462,20 @@ main {
   will-change: transform, opacity;
 }
 
+[data-motion-title],
+[data-motion-kicker],
+[data-motion-copy],
+[data-motion-card],
+[data-motion-image],
+[data-motion-hero-title],
+[data-motion-hero-showreel] {
+  will-change: transform, opacity, filter, clip-path;
+}
+
+[data-motion-title] {
+  transform-origin: 0 100%;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

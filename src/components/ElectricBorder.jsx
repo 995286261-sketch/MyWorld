@@ -131,6 +131,7 @@ function ElectricBorder({
   speed = 1,
   chaos = 10,
   borderRadius = 8,
+  ...rest
 }) {
   const canvasRef = useRef(null)
   const containerRef = useRef(null)
@@ -205,7 +206,7 @@ function ElectricBorder({
   }, [accentColor, borderRadius, chaos, color, speed])
 
   return (
-    <div className={`electric-border ${className}`} ref={containerRef} style={{ borderRadius }}>
+    <div className={`electric-border ${className}`} ref={containerRef} style={{ borderRadius }} {...rest}>
       <div className="electric-border-canvas-wrap">
         <canvas className="electric-border-canvas" ref={canvasRef} />
       </div>

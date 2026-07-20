@@ -20,8 +20,8 @@ import ElectricBorder from './components/ElectricBorder'
 import LiquidEther from './components/LiquidEther'
 import SideRays from './components/SideRays'
 import SplitText from './components/SplitText'
-import ScrollRevealGroup from './components/ScrollRevealGroup'
 import TargetCursor from './components/TargetCursor'
+import { usePortfolioMotion } from './motion/portfolioMotion'
 import {
   aboutProfile,
   heroCards,
@@ -81,6 +81,7 @@ function useStartAtTop() {
 
 function App() {
   useStartAtTop()
+  usePortfolioMotion()
 
   return (
     <main>
@@ -166,11 +167,11 @@ function Hero() {
   const [isHeroCopyVisible, setIsHeroCopyVisible] = useState(false)
 
   return (
-    <section className="hero portfolio-hero" id="top">
+    <section className="hero portfolio-hero" id="top" data-motion-hero>
       <HeroBackground />
 
       <div className="cinematic-hero-inner">
-        <div className="hero-title-block">
+        <div className="hero-title-block" data-motion-hero-title>
           <h1>
             <SplitText
               tag="span"
@@ -390,6 +391,7 @@ function HeroShowreel() {
     <>
       <div
         ref={showreelRef}
+        data-motion-hero-showreel
         className={'hero-showreel' + (isDragging ? ' is-dragging' : '') + (isVisible ? ' is-visible' : '')}
         onPointerDown={startDrag}
         onPointerMove={moveDrag}
@@ -536,7 +538,7 @@ function ProjectCardVisual({ type }) {
 
 function About() {
   return (
-    <section className="section about" id="about">
+    <section className="section about" id="about" data-motion-section>
       <LiquidEther className="about-ether" colors={['#caff55', '#1fa2b6', '#f5ffe6']} autoSpeed={0.28} pointerEase={0.055} />
       <TargetCursor
         targetSelector=".about-cursor-target"
@@ -546,7 +548,7 @@ function About() {
         cursorColor="#caff55"
       />
       <div className="section-inner about-grid">
-        <div className="portrait-panel about-cursor-target">
+        <div className="portrait-panel about-cursor-target" data-motion-image>
           <div className="portrait">
             <img src="/hero/profile-headshot.jpg" alt={profile.name + ' headshot'} />
             <div className="portrait-caption">
@@ -567,31 +569,31 @@ function About() {
           </div>
         </div>
 
-        <ScrollRevealGroup className="about-content" stagger={0.09}>
-          <p className="section-kicker reveal-item">{aboutProfile.kicker}</p>
-          <h2 className="reveal-item">{aboutProfile.headline}</h2>
-          <p className="reveal-item">{aboutProfile.summary}</p>
-          <ul className="about-highlights reveal-item">
+        <div className="about-content">
+          <p className="section-kicker" data-motion-kicker>{aboutProfile.kicker}</p>
+          <h2 data-motion-title>{aboutProfile.headline}</h2>
+          <p data-motion-copy>{aboutProfile.summary}</p>
+          <ul className="about-highlights" data-motion-copy>
             {aboutProfile.highlights.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <div className="about-tags reveal-item" aria-label="Career keywords">
+          <div className="about-tags" aria-label="Career keywords" data-motion-card-group>
             {aboutProfile.tags.map((tag) => (
-              <span className="about-cursor-target" key={tag}>
+              <span className="about-cursor-target" key={tag} data-motion-card>
                 {tag}
               </span>
             ))}
           </div>
-          <div className="stat-grid reveal-item">
+          <div className="stat-grid" data-motion-card-group>
             {stats.map(([value, label]) => (
-              <div className="stat about-cursor-target" key={label}>
+              <div className="stat about-cursor-target" key={label} data-motion-card>
                 <strong>{value}</strong>
                 <span>{label}</span>
               </div>
             ))}
           </div>
-        </ScrollRevealGroup>
+        </div>
       </div>
     </section>
   )
@@ -608,7 +610,7 @@ function Projects() {
   }))
 
   return (
-    <section className="section projects" id="projects">
+    <section className="section projects" id="projects" data-motion-section>
       <SideRays
         className="projects-rays"
         speed={1.55}
@@ -624,11 +626,11 @@ function Projects() {
         opacity={0.78}
       />
       <div className="section-inner">
-        <ScrollRevealGroup className="section-heading">
-          <p className="section-kicker reveal-item">&#31934;&#36873;&#39033;&#30446;</p>
-          <h2 className="reveal-item">&#32473;&#38754;&#35797;&#23448;&#30475;&#30340;&#65292;&#19981;&#21482;&#26159;&#20179;&#24211;&#38142;&#25509;&#12290;</h2>
-          <p className="reveal-item">&#27599;&#20010;&#39033;&#30446;&#37117;&#23545;&#24212;&#19968;&#20010;&#30495;&#23454;&#22330;&#26223;&#65306;&#24590;&#20040;&#25286;&#38382;&#39064;&#12289;&#24590;&#20040;&#33853;&#22320;&#12289;&#24590;&#20040;&#22797;&#30424;&#12290;</p>
-        </ScrollRevealGroup>
+        <div className="section-heading">
+          <p className="section-kicker" data-motion-kicker>&#31934;&#36873;&#39033;&#30446;</p>
+          <h2 data-motion-title>&#32473;&#38754;&#35797;&#23448;&#30475;&#30340;&#65292;&#19981;&#21482;&#26159;&#20179;&#24211;&#38142;&#25509;&#12290;</h2>
+          <p data-motion-copy>&#27599;&#20010;&#39033;&#30446;&#37117;&#23545;&#24212;&#19968;&#20010;&#30495;&#23454;&#22330;&#26223;&#65306;&#24590;&#20040;&#25286;&#38382;&#39064;&#12289;&#24590;&#20040;&#33853;&#22320;&#12289;&#24590;&#20040;&#22797;&#30424;&#12290;</p>
+        </div>
         <ChromaGrid items={chromaItems} />
       </div>
     </section>
@@ -637,13 +639,13 @@ function Projects() {
 
 function Strengths() {
   return (
-    <section className="section strengths" id="strengths">
+    <section className="section strengths" id="strengths" data-motion-section>
       <div className="section-inner">
-        <ScrollRevealGroup className="section-heading compact">
-          <p className="section-kicker reveal-item">&#26680;&#24515;&#20248;&#21183;</p>
-          <h2 className="reveal-item">&#25105;&#33021;&#25226; AI &#24037;&#20855;&#12289;&#20135;&#21697;&#24605;&#32500;&#21644;&#24037;&#31243;&#33853;&#22320;&#20018;&#22312;&#19968;&#36215;&#12290;</h2>
-        </ScrollRevealGroup>
-        <div className="strength-grid">
+        <div className="section-heading compact">
+          <p className="section-kicker" data-motion-kicker>&#26680;&#24515;&#20248;&#21183;</p>
+          <h2 data-motion-title>&#25105;&#33021;&#25226; AI &#24037;&#20855;&#12289;&#20135;&#21697;&#24605;&#32500;&#21644;&#24037;&#31243;&#33853;&#22320;&#20018;&#22312;&#19968;&#36215;&#12290;</h2>
+        </div>
+        <div className="strength-grid" data-motion-card-group>
           {strengths.map(({ icon, title, text }) => {
             const Icon = strengthIcons[icon] || Sparkles
 
@@ -656,6 +658,7 @@ function Strengths() {
                 chaos={12}
                 borderRadius={8}
                 key={title}
+                data-motion-card
               >
                 <article className="strength-card">
                   <div className="strength-icon">
@@ -675,26 +678,26 @@ function Strengths() {
 
 function Contact() {
   return (
-    <section className="contact-section" id="contact">
-      <ScrollRevealGroup className="section-inner contact-inner" stagger={0.1}>
-        <p className="section-kicker reveal-item">&#32852;&#31995;&#25105;</p>
-        <h2 className="reveal-item">&#22914;&#26524;&#20320;&#22312;&#25214;&#19968;&#20010;&#33021;&#25226;&#24819;&#27861;&#25512;&#21040;&#21487;&#28436;&#31034;&#21407;&#22411;&#30340; AI &#20135;&#21697;&#23454;&#20064;&#29983;&#65292;&#25105;&#20204;&#21487;&#20197;&#32842;&#32842;&#12290;</h2>
-        <p className="reveal-item">
+    <section className="contact-section" id="contact" data-motion-section>
+      <div className="section-inner contact-inner">
+        <p className="section-kicker" data-motion-kicker>&#32852;&#31995;&#25105;</p>
+        <h2 data-motion-title>&#22914;&#26524;&#20320;&#22312;&#25214;&#19968;&#20010;&#33021;&#25226;&#24819;&#27861;&#25512;&#21040;&#21487;&#28436;&#31034;&#21407;&#22411;&#30340; AI &#20135;&#21697;&#23454;&#20064;&#29983;&#65292;&#25105;&#20204;&#21487;&#20197;&#32842;&#32842;&#12290;</h2>
+        <p data-motion-copy>
           &#25105;&#26356;&#36866;&#21512;&#21442;&#19982;&#38656;&#27714;&#25286;&#35299;&#12289;Agent &#24037;&#20316;&#27969;&#12289;&#20135;&#21697;&#21407;&#22411;&#12289;&#39033;&#30446;&#23637;&#31034;&#21644;&#36816;&#33829;&#33853;&#22320;&#30340;&#22242;&#38431;&#12290;
         </p>
-        <p className="reveal-item">
+        <p data-motion-copy>
           &#25105;&#20250;&#24102;&#30528;&#24037;&#31243;&#32972;&#26223;&#21435;&#29702;&#35299;&#19994;&#21153;&#22330;&#26223;&#65292;&#20063;&#20250;&#25226;&#27599;&#19968;&#27425;&#23454;&#36341;&#27785;&#28196;&#25104;&#21487;&#22797;&#29992;&#30340;&#26041;&#27861;&#12289;&#32032;&#26448;&#21644;&#27969;&#31243;&#12290;
         </p>
-        <div className="contact-actions reveal-item">
-          <a href={`mailto:${profile.email}`}>
+        <div className="contact-actions" data-motion-card-group>
+          <a href={`mailto:${profile.email}`} data-motion-card>
             <Mail size={20} />
             {profile.email}
           </a>
-          <a href={`tel:${profile.phone}`}>
+          <a href={`tel:${profile.phone}`} data-motion-card>
             <Phone size={20} />
             {profile.phone}
           </a>
-          <a href={profile.github} target="_blank" rel="noreferrer">
+          <a href={profile.github} target="_blank" rel="noreferrer" data-motion-card>
             <Github size={20} />
             GitHub
           </a>
@@ -704,7 +707,7 @@ function Contact() {
           <span>Built for AI product internship interviews.</span>
           <BriefcaseBusiness size={18} />
         </div>
-      </ScrollRevealGroup>
+      </div>
     </section>
   )
 }
