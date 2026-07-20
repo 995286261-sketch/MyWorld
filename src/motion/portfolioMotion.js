@@ -41,9 +41,10 @@ function buildSectionTimeline(section) {
     defaults: { ease: 'power3.out' },
     scrollTrigger: {
       trigger: section,
-      start: 'top 58%',
-      end: 'bottom 32%',
-      toggleActions: 'play none none reset',
+      start: 'top 74%',
+      end: 'top 18%',
+      scrub: 0.85,
+      invalidateOnRefresh: true,
     },
   })
 
@@ -52,7 +53,7 @@ function buildSectionTimeline(section) {
       title,
       {
         ...titleVisible,
-        duration: 1.18,
+        duration: 1.2,
         ease: 'expo.out',
       },
       0,
@@ -62,16 +63,16 @@ function buildSectionTimeline(section) {
   if (kicker) {
     timeline.to(
       kicker,
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.72 },
-      title ? 0.2 : 0,
+      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.65 },
+      title ? 0.36 : 0,
     )
   }
 
   if (copy.length) {
     timeline.to(
       copy,
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.88, stagger: 0.1 },
-      title ? 0.5 : 0.12,
+      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.82, stagger: 0.08 },
+      title ? 0.72 : 0.18,
     )
   }
 
@@ -79,7 +80,7 @@ function buildSectionTimeline(section) {
     timeline.to(
       images,
       { clipPath: 'inset(0% 0% 0% 0%)', y: 0, opacity: 1, duration: 1.04, stagger: 0.1, ease: 'expo.out' },
-      title ? 0.62 : 0.16,
+      title ? 0.96 : 0.22,
     )
   }
 
@@ -95,7 +96,7 @@ function buildSectionTimeline(section) {
         duration: 0.96,
         stagger: 0.1,
       },
-      title ? 0.78 : 0.28,
+      title ? 1.1 : 0.34,
     )
   }
 }
