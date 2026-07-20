@@ -20,6 +20,7 @@ import ElectricBorder from './components/ElectricBorder'
 import LiquidEther from './components/LiquidEther'
 import SideRays from './components/SideRays'
 import SplitText from './components/SplitText'
+import ScrollRevealGroup from './components/ScrollRevealGroup'
 import TargetCursor from './components/TargetCursor'
 import {
   aboutProfile,
@@ -566,23 +567,23 @@ function About() {
           </div>
         </div>
 
-        <div className="about-content">
-          <p className="section-kicker">{aboutProfile.kicker}</p>
-          <h2>{aboutProfile.headline}</h2>
-          <p>{aboutProfile.summary}</p>
-          <ul className="about-highlights">
+        <ScrollRevealGroup className="about-content" stagger={0.09}>
+          <p className="section-kicker reveal-item">{aboutProfile.kicker}</p>
+          <h2 className="reveal-item">{aboutProfile.headline}</h2>
+          <p className="reveal-item">{aboutProfile.summary}</p>
+          <ul className="about-highlights reveal-item">
             {aboutProfile.highlights.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <div className="about-tags" aria-label="Career keywords">
+          <div className="about-tags reveal-item" aria-label="Career keywords">
             {aboutProfile.tags.map((tag) => (
               <span className="about-cursor-target" key={tag}>
                 {tag}
               </span>
             ))}
           </div>
-          <div className="stat-grid">
+          <div className="stat-grid reveal-item">
             {stats.map(([value, label]) => (
               <div className="stat about-cursor-target" key={label}>
                 <strong>{value}</strong>
@@ -590,7 +591,7 @@ function About() {
               </div>
             ))}
           </div>
-        </div>
+        </ScrollRevealGroup>
       </div>
     </section>
   )
@@ -623,11 +624,11 @@ function Projects() {
         opacity={0.78}
       />
       <div className="section-inner">
-        <div className="section-heading">
-          <p className="section-kicker">&#31934;&#36873;&#39033;&#30446;</p>
-          <h2>&#32473;&#38754;&#35797;&#23448;&#30475;&#30340;&#65292;&#19981;&#21482;&#26159;&#20179;&#24211;&#38142;&#25509;&#12290;</h2>
-          <p>&#27599;&#20010;&#39033;&#30446;&#37117;&#23545;&#24212;&#19968;&#20010;&#30495;&#23454;&#22330;&#26223;&#65306;&#24590;&#20040;&#25286;&#38382;&#39064;&#12289;&#24590;&#20040;&#33853;&#22320;&#12289;&#24590;&#20040;&#22797;&#30424;&#12290;</p>
-        </div>
+        <ScrollRevealGroup className="section-heading">
+          <p className="section-kicker reveal-item">&#31934;&#36873;&#39033;&#30446;</p>
+          <h2 className="reveal-item">&#32473;&#38754;&#35797;&#23448;&#30475;&#30340;&#65292;&#19981;&#21482;&#26159;&#20179;&#24211;&#38142;&#25509;&#12290;</h2>
+          <p className="reveal-item">&#27599;&#20010;&#39033;&#30446;&#37117;&#23545;&#24212;&#19968;&#20010;&#30495;&#23454;&#22330;&#26223;&#65306;&#24590;&#20040;&#25286;&#38382;&#39064;&#12289;&#24590;&#20040;&#33853;&#22320;&#12289;&#24590;&#20040;&#22797;&#30424;&#12290;</p>
+        </ScrollRevealGroup>
         <ChromaGrid items={chromaItems} />
       </div>
     </section>
@@ -638,10 +639,10 @@ function Strengths() {
   return (
     <section className="section strengths" id="strengths">
       <div className="section-inner">
-        <div className="section-heading compact">
-          <p className="section-kicker">&#26680;&#24515;&#20248;&#21183;</p>
-          <h2>&#25105;&#33021;&#25226; AI &#24037;&#20855;&#12289;&#20135;&#21697;&#24605;&#32500;&#21644;&#24037;&#31243;&#33853;&#22320;&#20018;&#22312;&#19968;&#36215;&#12290;</h2>
-        </div>
+        <ScrollRevealGroup className="section-heading compact">
+          <p className="section-kicker reveal-item">&#26680;&#24515;&#20248;&#21183;</p>
+          <h2 className="reveal-item">&#25105;&#33021;&#25226; AI &#24037;&#20855;&#12289;&#20135;&#21697;&#24605;&#32500;&#21644;&#24037;&#31243;&#33853;&#22320;&#20018;&#22312;&#19968;&#36215;&#12290;</h2>
+        </ScrollRevealGroup>
         <div className="strength-grid">
           {strengths.map(({ icon, title, text }) => {
             const Icon = strengthIcons[icon] || Sparkles
@@ -675,16 +676,16 @@ function Strengths() {
 function Contact() {
   return (
     <section className="contact-section" id="contact">
-      <div className="section-inner contact-inner">
-        <p className="section-kicker">&#32852;&#31995;&#25105;</p>
-        <h2>&#22914;&#26524;&#20320;&#22312;&#25214;&#19968;&#20010;&#33021;&#25226;&#24819;&#27861;&#25512;&#21040;&#21487;&#28436;&#31034;&#21407;&#22411;&#30340; AI &#20135;&#21697;&#23454;&#20064;&#29983;&#65292;&#25105;&#20204;&#21487;&#20197;&#32842;&#32842;&#12290;</h2>
-        <p>
+      <ScrollRevealGroup className="section-inner contact-inner" stagger={0.1}>
+        <p className="section-kicker reveal-item">&#32852;&#31995;&#25105;</p>
+        <h2 className="reveal-item">&#22914;&#26524;&#20320;&#22312;&#25214;&#19968;&#20010;&#33021;&#25226;&#24819;&#27861;&#25512;&#21040;&#21487;&#28436;&#31034;&#21407;&#22411;&#30340; AI &#20135;&#21697;&#23454;&#20064;&#29983;&#65292;&#25105;&#20204;&#21487;&#20197;&#32842;&#32842;&#12290;</h2>
+        <p className="reveal-item">
           &#25105;&#26356;&#36866;&#21512;&#21442;&#19982;&#38656;&#27714;&#25286;&#35299;&#12289;Agent &#24037;&#20316;&#27969;&#12289;&#20135;&#21697;&#21407;&#22411;&#12289;&#39033;&#30446;&#23637;&#31034;&#21644;&#36816;&#33829;&#33853;&#22320;&#30340;&#22242;&#38431;&#12290;
         </p>
-        <p>
+        <p className="reveal-item">
           &#25105;&#20250;&#24102;&#30528;&#24037;&#31243;&#32972;&#26223;&#21435;&#29702;&#35299;&#19994;&#21153;&#22330;&#26223;&#65292;&#20063;&#20250;&#25226;&#27599;&#19968;&#27425;&#23454;&#36341;&#27785;&#28196;&#25104;&#21487;&#22797;&#29992;&#30340;&#26041;&#27861;&#12289;&#32032;&#26448;&#21644;&#27969;&#31243;&#12290;
         </p>
-        <div className="contact-actions">
+        <div className="contact-actions reveal-item">
           <a href={`mailto:${profile.email}`}>
             <Mail size={20} />
             {profile.email}
@@ -703,7 +704,7 @@ function Contact() {
           <span>Built for AI product internship interviews.</span>
           <BriefcaseBusiness size={18} />
         </div>
-      </div>
+      </ScrollRevealGroup>
     </section>
   )
 }
