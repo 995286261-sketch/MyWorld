@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   BrainCircuit,
@@ -17,8 +17,7 @@ import {
 } from 'lucide-react'
 import ChromaGrid from './components/ChromaGrid'
 import ElectricBorder from './components/ElectricBorder'
-import LiquidEther from './components/LiquidEther'
-import SideRays from './components/SideRays'
+import RenderWhenNear from './components/RenderWhenNear'
 import SplitText from './components/SplitText'
 import TargetCursor from './components/TargetCursor'
 import { usePortfolioMotion } from './motion/portfolioMotion'
@@ -32,6 +31,9 @@ import {
   strengths,
 } from './data/portfolioData'
 import './styles.css'
+
+const LiquidEther = lazy(() => import('./components/LiquidEther'))
+const SideRays = lazy(() => import('./components/SideRays'))
 
 const strengthIcons = {
   workflow: Workflow,
@@ -99,6 +101,8 @@ function useActiveSection() {
   const [activeSection, setActiveSection] = useState('top')
 
   useEffect(() => {
+    let frameId = 0
+
     const updateActiveSection = () => {
       const viewportLine = window.scrollY + window.innerHeight * 0.38
       const current = sectionIds.reduce((active, id) => {
@@ -109,13 +113,22 @@ function useActiveSection() {
       setActiveSection(current)
     }
 
+    const requestUpdate = () => {
+      if (frameId) return
+      frameId = window.requestAnimationFrame(() => {
+        frameId = 0
+        updateActiveSection()
+      })
+    }
+
     updateActiveSection()
-    window.addEventListener('scroll', updateActiveSection, { passive: true })
-    window.addEventListener('resize', updateActiveSection)
+    window.addEventListener('scroll', requestUpdate, { passive: true })
+    window.addEventListener('resize', requestUpdate)
 
     return () => {
-      window.removeEventListener('scroll', updateActiveSection)
-      window.removeEventListener('resize', updateActiveSection)
+      if (frameId) window.cancelAnimationFrame(frameId)
+      window.removeEventListener('scroll', requestUpdate)
+      window.removeEventListener('resize', requestUpdate)
     }
   }, [])
 
@@ -232,8 +245,15 @@ function Hero() {
 
 function HeroBackground() {
   const videoRef = useRef(null)
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false)
 
   useEffect(() => {
+    const idleId = window.setTimeout(() => setShouldLoadVideo(true), 900)
+    return () => window.clearTimeout(idleId)
+  }, [])
+
+  useEffect(() => {
+    if (!shouldLoadVideo) return undefined
     const video = videoRef.current
     if (!video) return undefined
 
@@ -269,23 +289,25 @@ function HeroBackground() {
       window.removeEventListener('keydown', tryPlay)
       document.removeEventListener('visibilitychange', tryPlay)
     }
-  }, [])
+  }, [shouldLoadVideo])
 
   return (
     <div className="hero-backdrop" aria-hidden="true">
       <div className="backdrop-image" />
-      <video
-        ref={videoRef}
-        className="backdrop-video"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        poster="/hero/hero-work.jpg"
-      >
-        <source src="/hero/hero-bean.mp4?v=c3e7bcc" type="video/mp4" />
-      </video>
+      {shouldLoadVideo && (
+        <video
+          ref={videoRef}
+          className="backdrop-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/hero/hero-work.jpg"
+        >
+          <source src="/hero/hero-bean.mp4?v=c3e7bcc" type="video/mp4" />
+        </video>
+      )}
       <div className="backdrop-noise" />
     </div>
   )
@@ -539,7 +561,11 @@ function ProjectCardVisual({ type }) {
 function About() {
   return (
     <section className="section about" id="about" data-motion-section>
-      <LiquidEther className="about-ether" colors={['#caff55', '#1fa2b6', '#f5ffe6']} autoSpeed={0.28} pointerEase={0.055} />
+      <RenderWhenNear delayMs={1600} rootMargin="360px">
+        <Suspense fallback={null}>
+          <LiquidEther className="about-ether" colors={['#caff55', '#1fa2b6', '#f5ffe6']} autoSpeed={0.28} pointerEase={0.055} />
+        </Suspense>
+      </RenderWhenNear>
       <TargetCursor
         targetSelector=".about-cursor-target"
         activeAreaSelector="#about"
@@ -611,20 +637,24 @@ function Projects() {
 
   return (
     <section className="section projects" id="projects" data-motion-section>
-      <SideRays
-        className="projects-rays"
-        speed={1.55}
-        rayColor1="#caff55"
-        rayColor2="#1fa2b6"
-        intensity={1.35}
-        spread={1.9}
-        origin="top-right"
-        tilt={-10}
-        saturation={1.2}
-        blend={0.68}
-        falloff={1.75}
-        opacity={0.78}
-      />
+      <RenderWhenNear delayMs={900} rootMargin="420px">
+        <Suspense fallback={null}>
+          <SideRays
+            className="projects-rays"
+            speed={1.55}
+            rayColor1="#caff55"
+            rayColor2="#1fa2b6"
+            intensity={1.35}
+            spread={1.9}
+            origin="top-right"
+            tilt={-10}
+            saturation={1.2}
+            blend={0.68}
+            falloff={1.75}
+            opacity={0.78}
+          />
+        </Suspense>
+      </RenderWhenNear>
       <div className="section-inner">
         <div className="section-heading">
           <p className="section-kicker" data-motion-kicker>&#31934;&#36873;&#39033;&#30446;</p>

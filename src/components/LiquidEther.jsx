@@ -58,37 +58,17 @@ function LiquidEther({
     const container = containerRef.current
     if (!container) return undefined
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6))
-    renderer.setClearColor(0x000000, 0)
-    container.appendChild(renderer.domElement)
-
-    const scene = new THREE.Scene()
-    const camera = new THREE.Camera()
-    const uniforms = {
-      uTime: { value: 0 },
-      uPointer: { value: pointerRef.current },
-      uColorA: { value: new THREE.Color(colors[0]) },
-      uColorB: { value: new THREE.Color(colors[1]) },
-      uColorC: { value: new THREE.Color(colors[2]) },
-    }
-    const mesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(2, 2),
-      new THREE.ShaderMaterial({
-        vertexShader,
-        fragmentShader,
-        uniforms,
-        transparent: true,
-        depthWrite: false,
-      }),
-    )
-    scene.add(mesh)
-
     let frameId = 0
     let isVisible = false
+    let renderer = null
+    let scene = null
+    let camera = null
+    let mesh = null
+    let uniforms = null
     const clock = new THREE.Clock()
 
     const resize = () => {
+      if (!renderer) return
       const rect = container.getBoundingClientRect()
       renderer.setSize(Math.max(1, rect.width), Math.max(1, rect.height), false)
     }
@@ -100,6 +80,7 @@ function LiquidEther({
     }
 
     const render = () => {
+      if (!renderer || !scene || !camera || !uniforms) return
       const elapsed = clock.getElapsedTime()
       const pointer = pointerRef.current
       const target = targetPointerRef.current
@@ -112,31 +93,75 @@ function LiquidEther({
       if (isVisible) frameId = window.requestAnimationFrame(render)
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      isVisible = entry.isIntersecting
-      if (isVisible && !frameId) {
-        frameId = window.requestAnimationFrame(render)
-      } else if (!isVisible && frameId) {
+    const stop = () => {
+      if (frameId) {
         window.cancelAnimationFrame(frameId)
         frameId = 0
       }
-    }, { rootMargin: '120px' })
+    }
 
-    resize()
+    const dispose = () => {
+      stop()
+      mesh?.geometry.dispose()
+      mesh?.material.dispose()
+      renderer?.dispose()
+      renderer?.domElement.remove()
+      renderer = null
+      scene = null
+      camera = null
+      mesh = null
+      uniforms = null
+    }
+
+    const start = () => {
+      if (!renderer) {
+        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false })
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25))
+        renderer.setClearColor(0x000000, 0)
+        container.appendChild(renderer.domElement)
+
+        scene = new THREE.Scene()
+        camera = new THREE.Camera()
+        uniforms = {
+          uTime: { value: 0 },
+          uPointer: { value: pointerRef.current },
+          uColorA: { value: new THREE.Color(colors[0]) },
+          uColorB: { value: new THREE.Color(colors[1]) },
+          uColorC: { value: new THREE.Color(colors[2]) },
+        }
+        mesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(2, 2),
+          new THREE.ShaderMaterial({
+            vertexShader,
+            fragmentShader,
+            uniforms,
+            transparent: true,
+            depthWrite: false,
+          }),
+        )
+        scene.add(mesh)
+        resize()
+      }
+
+      if (!frameId) frameId = window.requestAnimationFrame(render)
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting
+      if (isVisible) start()
+      else dispose()
+    }, { rootMargin: '80px' })
+
     observer.observe(container)
     window.addEventListener('resize', resize)
     window.addEventListener('pointermove', movePointer)
 
     return () => {
       isVisible = false
-      window.cancelAnimationFrame(frameId)
       observer.disconnect()
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', movePointer)
-      mesh.geometry.dispose()
-      mesh.material.dispose()
-      renderer.dispose()
-      renderer.domElement.remove()
+      dispose()
     }
   }, [autoSpeed, colors, pointerEase])
 

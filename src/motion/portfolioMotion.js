@@ -204,7 +204,6 @@ function openingAnimation(gentle = false) {
       filter: 'brightness(1)',
       duration: gentle ? 0.9 : 1.8,
     }, 0)
-    .fromTo(video, { scale: gentle ? 1.02 : 1.08 }, { scale: 1.01, duration: gentle ? 1.0 : 2.1 }, 0)
     .fromTo(nav, {
       y: gentle ? -18 : -46,
       opacity: 0,
@@ -237,6 +236,10 @@ function openingAnimation(gentle = false) {
       scale: 1,
       duration: gentle ? 0.8 : 1.14,
     }, 0.96)
+
+  if (video) {
+    timeline.fromTo(video, { scale: gentle ? 1.02 : 1.08 }, { scale: 1.01, duration: gentle ? 1.0 : 2.1 }, 0)
+  }
 }
 
 export function usePortfolioMotion() {

@@ -6,8 +6,10 @@ function ChromaGrid({ items, className = '', radius = 360, damping = 0.42, fadeO
   const rootRef = useRef(null)
   const fadeRef = useRef(null)
   const pos = useRef({ x: 0, y: 0 })
+  const targetPos = useRef({ x: 0, y: 0 })
   const setX = useRef(null)
   const setY = useRef(null)
+  const frameRef = useRef(0)
 
   useEffect(() => {
     const root = rootRef.current
@@ -21,22 +23,29 @@ function ChromaGrid({ items, className = '', radius = 360, damping = 0.42, fadeO
     setY.current(pos.current.y)
 
     return () => {
+      if (frameRef.current) window.cancelAnimationFrame(frameRef.current)
       gsap.killTweensOf(pos.current)
       gsap.killTweensOf(fadeRef.current)
     }
   }, [])
 
-  const moveTo = (x, y) => {
-    gsap.to(pos.current, {
-      x,
-      y,
-      duration: damping,
-      ease,
-      onUpdate: () => {
-        setX.current?.(pos.current.x)
-        setY.current?.(pos.current.y)
-      },
-      overwrite: true,
+  const scheduleMove = (x, y) => {
+    targetPos.current = { x, y }
+    if (frameRef.current) return
+
+    frameRef.current = window.requestAnimationFrame(() => {
+      frameRef.current = 0
+      gsap.to(pos.current, {
+        x: targetPos.current.x,
+        y: targetPos.current.y,
+        duration: damping,
+        ease,
+        onUpdate: () => {
+          setX.current?.(pos.current.x)
+          setY.current?.(pos.current.y)
+        },
+        overwrite: true,
+      })
     })
   }
 
@@ -44,7 +53,7 @@ function ChromaGrid({ items, className = '', radius = 360, damping = 0.42, fadeO
     const root = rootRef.current
     if (!root) return
     const rect = root.getBoundingClientRect()
-    moveTo(event.clientX - rect.left, event.clientY - rect.top)
+    scheduleMove(event.clientX - rect.left, event.clientY - rect.top)
     gsap.to(fadeRef.current, { opacity: 0, duration: 0.22, overwrite: true })
   }
 
